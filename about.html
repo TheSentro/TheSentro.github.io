@@ -38,6 +38,7 @@
           <p class="section-kicker">On this page</p>
           <a href="#education">Education</a>
           <a href="#programming">Competitive programming</a>
+          <a href="#quick-game">Quick game</a>
           <a href="#skills">Technical skills</a>
           <a href="#beyond-code">Beyond code</a>
         </aside>
@@ -70,6 +71,21 @@
                 <li><span class="achievement-mark">↗</span><span>Qualified for the <strong>ICPC Semi-Finals in Tbilisi</strong>, representing ADA University with team <strong>“ada u 7”</strong>.</span></li>
               </ul>
               <p class="platform-note">I solve problems in C++ on <a href="https://codeforces.com/profile/TheSentro" target="_blank" rel="noopener noreferrer">Codeforces</a> (TheSentro), as well as AtCoder and CSES.</p>
+              <div class="number-game" id="quick-game" data-number-game>
+                <p class="section-kicker">Mini challenge</p>
+                <h3>Find the hidden number</h3>
+                <p class="number-game-description">I’ve picked a number from 1 to 100. Can you find it in 7 guesses?</p>
+                <form data-number-game-form>
+                  <label for="number-guess">Your guess</label>
+                  <div class="number-game-controls">
+                    <input id="number-guess" name="guess" type="number" min="1" max="100" step="1" inputmode="numeric" autocomplete="off" required>
+                    <button class="button button-primary" type="submit">Guess</button>
+                  </div>
+                  <p class="number-game-hint">I’ll tell you if your guess is too high or too low.</p>
+                  <button class="number-game-reset" type="button" data-number-game-reset>Pick a new number</button>
+                  <p class="number-game-status" data-number-game-status role="status" aria-live="polite" aria-atomic="true">Ready when you are. Enter a number to start.</p>
+                </form>
+              </div>
             </div>
           </section>
 

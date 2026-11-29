@@ -23,7 +23,7 @@ The homepage profile photo is `assets/images/profile.jpg`. Project `.jpg` files 
 
 - Semantic HTML5
 - CSS with responsive layouts and reduced-motion support
-- Vanilla JavaScript for the mobile menu
+- Vanilla JavaScript for the mobile menu and number-guessing game
 - SVG illustrations and JPEG project placeholders
 
 ## View locally
