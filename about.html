@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Learn about Anar Tosayev's education, competitive programming experience, technical skills, and interests beyond code.">
+    <meta name="description" content="Explore Anar Tosayev's background through four interactive stages covering FRİTL, olympiads, ADA University, and hobbies.">
     <meta name="theme-color" content="#111311">
     <title>About — Anar Tosayev</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -36,61 +36,184 @@
       <div class="about-layout">
         <aside class="about-aside">
           <p class="section-kicker">On this page</p>
-          <a href="#education">Education</a>
-          <a href="#programming">Competitive programming</a>
-          <a href="#quick-game">Quick game</a>
+          <a href="#execution-pipeline">Execution pipeline</a>
+          <a href="#pipeline-bios">Unlocked bio cards</a>
           <a href="#skills">Technical skills</a>
-          <a href="#beyond-code">Beyond code</a>
         </aside>
         <div class="about-sections">
-          <section class="content-section" id="education">
+          <section class="content-section" id="execution-pipeline">
             <span class="section-number">01</span>
             <div>
-              <h2>Education</h2>
-              <div class="timeline-item">
-                <h3>ADA University</h3>
-                <p class="detail">Bachelor of Science in Computer Science · School of Information Technology and Engineering</p>
-                <p>I’m currently in my first year, building a foundation in computing and exploring the areas I want to take further.</p>
-              </div>
-              <div class="timeline-item">
-                <h3>FRİTL</h3>
-                <p class="detail">Physics, Mathematics, and Informatics-Oriented Lyceum</p>
-                <p>My time at FRİTL strengthened my interest in mathematics, informatics, and solving unfamiliar problems.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="content-section" id="programming">
-            <span class="section-number">02</span>
-            <div>
-              <h2>Competitive programming</h2>
-              <p>Contest problems have taught me to be patient, test assumptions, and look for the simplest correct approach.</p>
-              <ul class="achievement-list">
-                <li><span class="achievement-mark">★</span><span><strong>Gold Medal</strong> in Informatics, 11th grade — Republican Subject Olympiad (RFO)</span></li>
-                <li><span class="achievement-mark">★</span><span><strong>Bronze Medal</strong> in Informatics, 10th grade — Republican Subject Olympiad (RFO)</span></li>
-                <li><span class="achievement-mark">↗</span><span>Qualified for the <strong>ICPC Semi-Finals in Tbilisi</strong>, representing ADA University with team <strong>“ada u 7”</strong>.</span></li>
-              </ul>
-              <p class="platform-note">I solve problems in C++ on <a href="https://codeforces.com/profile/TheSentro" target="_blank" rel="noopener noreferrer">Codeforces</a> (TheSentro), as well as AtCoder and CSES.</p>
-              <div class="number-game" id="quick-game" data-number-game>
-                <p class="section-kicker">Mini challenge</p>
-                <h3>Find the hidden number</h3>
-                <p class="number-game-description">I’ve picked a number from 1 to 100. Can you find it in 7 guesses?</p>
-                <form data-number-game-form>
-                  <label for="number-guess">Your guess</label>
-                  <div class="number-game-controls">
-                    <input id="number-guess" name="guess" type="number" min="1" max="100" step="1" inputmode="numeric" autocomplete="off" required>
-                    <button class="button button-primary" type="submit">Guess</button>
+              <h2>4-Stage Execution Pipeline</h2>
+              <p>Complete each small challenge to open the next stage and reveal its bio card.</p>
+              <div class="pipeline-game" data-pipeline-game>
+                <div class="pipeline-toolbar">
+                  <p class="section-kicker">Background process / interactive</p>
+                  <div class="pipeline-toolbar-actions">
+                    <span class="complete-badge" data-complete-badge hidden>100% Pipeline Complete</span>
+                    <button class="pipeline-bypass" type="button" data-pipeline-bypass>Unlock All Stages (Quick View)</button>
                   </div>
-                  <p class="number-game-hint">I’ll tell you if your guess is too high or too low.</p>
-                  <button class="number-game-reset" type="button" data-number-game-reset>Pick a new number</button>
-                  <p class="number-game-status" data-number-game-status role="status" aria-live="polite" aria-atomic="true">Ready when you are. Enter a number to start.</p>
-                </form>
+                </div>
+
+                <ol class="pipeline-steps" aria-label="Execution pipeline stages">
+                  <li class="is-active">
+                    <button type="button" data-stage-select="0" aria-current="step" aria-label="Stage 01: FRİTL, active">
+                      <span>Stage 01</span><strong>FRİTL</strong><small data-stage-state="0">ACTIVE</small>
+                    </button>
+                  </li>
+                  <li class="is-locked">
+                    <button type="button" data-stage-select="1" aria-label="Stage 02: Olympiad Career, locked" disabled>
+                      <span>Stage 02</span><strong>Olympiad Career</strong><small data-stage-state="1">LOCKED</small>
+                    </button>
+                  </li>
+                  <li class="is-locked">
+                    <button type="button" data-stage-select="2" aria-label="Stage 03: ADA University, locked" disabled>
+                      <span>Stage 03</span><strong>ADA University</strong><small data-stage-state="2">LOCKED</small>
+                    </button>
+                  </li>
+                  <li class="is-locked">
+                    <button type="button" data-stage-select="3" aria-label="Stage 04: Hobbies, locked" disabled>
+                      <span>Stage 04</span><strong>Hobbies</strong><small data-stage-state="3">LOCKED</small>
+                    </button>
+                  </li>
+                </ol>
+
+                <div class="pipeline-console">
+                  <section class="pipeline-stage" data-stage-panel="0" aria-labelledby="stage-one-title">
+                    <div class="stage-heading">
+                      <div><p class="section-kicker">Stage 01 / FRİTL</p><h3 id="stage-one-title">One signal, not two</h3></div>
+                      <span class="stage-chip">XOR</span>
+                    </div>
+                    <p>Set exactly one input to 1 to light the output.</p>
+                    <div class="xor-puzzle">
+                      <div class="xor-inputs" role="group" aria-label="XOR puzzle inputs">
+                        <button class="xor-switch" type="button" data-xor-input="A" aria-pressed="false">
+                          <span>Input A</span><strong data-xor-bit="A">0</strong><i aria-hidden="true"></i>
+                        </button>
+                        <button class="xor-switch" type="button" data-xor-input="B" aria-pressed="false">
+                          <span>Input B</span><strong data-xor-bit="B">0</strong><i aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <svg class="xor-diagram" viewBox="0 0 210 82" role="img" aria-label="Two inputs feed an XOR gate and an output LED">
+                        <path class="xor-trace" data-xor-trace="A" d="M4 20h60"></path>
+                        <path class="xor-trace" data-xor-trace="B" d="M4 62h60"></path>
+                        <path class="xor-gate" d="M68 7q28 34 0 68m9-68q28 34 0 68m0-68h32a34 34 0 0 1 0 68H77"></path>
+                        <path class="xor-trace" data-xor-trace="output" d="M110 41h78"></path>
+                        <text x="88" y="44" text-anchor="middle">XOR</text>
+                      </svg>
+                      <div class="xor-led" data-xor-led aria-label="XOR output is 0">
+                        <i></i><span>LED</span><strong data-xor-output>0</strong>
+                      </div>
+                    </div>
+                    <p class="puzzle-feedback" data-xor-feedback role="status" aria-live="polite">A XOR B = 0. Flip either switch to continue.</p>
+                  </section>
+
+                  <section class="pipeline-stage" data-stage-panel="1" aria-labelledby="stage-two-title" hidden>
+                    <div class="stage-heading">
+                      <div><p class="section-kicker">Stage 02 / Olympiad Career</p><h3 id="stage-two-title">Find the hidden index</h3></div>
+                      <span class="stage-chip">BINARY SEARCH</span>
+                    </div>
+                    <p>Pick the hidden target in the sorted array. You have 3 guesses.</p>
+                    <div class="search-array" role="group" aria-label="Sorted indices 1 through 7">
+                      <button type="button" data-search-choice="1">1</button>
+                      <button type="button" data-search-choice="2">2</button>
+                      <button type="button" data-search-choice="3">3</button>
+                      <button type="button" data-search-choice="4">4</button>
+                      <button type="button" data-search-choice="5">5</button>
+                      <button type="button" data-search-choice="6">6</button>
+                      <button type="button" data-search-choice="7">7</button>
+                    </div>
+                    <div class="search-footer">
+                      <p class="puzzle-feedback" data-search-feedback role="status" aria-live="polite">Target hidden. 3 guesses remaining.</p>
+                      <button class="puzzle-retry" type="button" data-search-retry hidden>Retry</button>
+                    </div>
+                  </section>
+
+                  <section class="pipeline-stage" data-stage-panel="2" aria-labelledby="stage-three-title" hidden>
+                    <div class="stage-heading">
+                      <div><p class="section-kicker">Stage 03 / ADA University</p><h3 id="stage-three-title">Connect the route</h3></div>
+                      <span class="stage-chip">ROUTE CONNECTOR</span>
+                    </div>
+                    <p>Rotate each tile until the signal runs straight from Baku to Tbilisi.</p>
+                    <div class="route-labels"><span>ADA <small>Baku</small></span><span>ICPC Semi-Finals <small>Tbilisi</small></span></div>
+                    <div class="route-track" role="group" aria-label="Rotate the three route tiles to make a straight path">
+                      <button class="route-tile" type="button" data-route-tile="0" aria-label="Route tile 1, vertical, rotate 90 degrees">
+                        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32h50"></path></svg>
+                      </button>
+                      <span class="route-connector" aria-hidden="true"></span>
+                      <button class="route-tile" type="button" data-route-tile="1" aria-label="Route tile 2, horizontal, rotate 90 degrees">
+                        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32h50"></path></svg>
+                      </button>
+                      <span class="route-connector" aria-hidden="true"></span>
+                      <button class="route-tile" type="button" data-route-tile="2" aria-label="Route tile 3, vertical, rotate 90 degrees">
+                        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32h50"></path></svg>
+                      </button>
+                    </div>
+                    <p class="puzzle-feedback" data-route-feedback role="status" aria-live="polite">0 of 3 route tiles aligned.</p>
+                  </section>
+
+                  <section class="pipeline-stage" data-stage-panel="3" aria-labelledby="stage-four-title" hidden>
+                    <div class="stage-heading">
+                      <div><p class="section-kicker">Stage 04 / Hobbies</p><h3 id="stage-four-title">Play the phrase</h3></div>
+                      <span class="stage-chip">WEB AUDIO</span>
+                    </div>
+                    <p>Tap the pads in order: Do, Re, Mi, Sol. Each pad plays a synthesized tone.</p>
+                    <ol class="melody-sequence" aria-label="Melody pattern: Do, Re, Mi, Sol">
+                      <li class="is-current" data-melody-step="0"><span>1</span><small>Do / Mayə</small></li>
+                      <li data-melody-step="1"><span>2</span><small>Re</small></li>
+                      <li data-melody-step="2"><span>3</span><small>Mi</small></li>
+                      <li data-melody-step="3"><span>4</span><small>Sol</small></li>
+                    </ol>
+                    <div class="melody-pads" role="group" aria-label="Musical tone pads">
+                      <button type="button" data-melody-pad="do"><span>Do</span><small>Mayə</small></button>
+                      <button type="button" data-melody-pad="re"><span>Re</span></button>
+                      <button type="button" data-melody-pad="mi"><span>Mi</span></button>
+                      <button type="button" data-melody-pad="sol"><span>Sol</span></button>
+                    </div>
+                    <p class="puzzle-feedback" data-melody-feedback role="status" aria-live="polite">Tap Do / Mayə to begin the phrase.</p>
+                  </section>
+                </div>
+
+                <p class="pipeline-feedback" data-pipeline-feedback role="status" aria-live="polite">Stage 01 is active. Solve the XOR puzzle to continue.</p>
+
+                <div class="pipeline-bios" id="pipeline-bios">
+                  <div class="pipeline-bios-heading">
+                    <div><p class="section-kicker">Pipeline output</p><h3>About me, stage by stage</h3></div>
+                    <span data-bio-progress>0 / 4 cards</span>
+                  </div>
+                  <div class="pipeline-bio-grid">
+                    <article class="pipeline-bio" data-bio-card="0">
+                      <div class="bio-card-meta"><span>STAGE 01 / FRİTL</span><small data-bio-state="0">LOCKED</small></div>
+                      <h4>FRİTL — Physics, Mathematics &amp; Informatics Lyceum</h4>
+                      <p class="bio-lock-note" data-bio-lock-note="0">Complete Stage 01 to read this card.</p>
+                      <div data-bio-detail="0" hidden><p>My secondary education at FRİTL built a strong foundation in mathematics, physics, and algorithmic thinking.</p></div>
+                    </article>
+                    <article class="pipeline-bio" data-bio-card="1">
+                      <div class="bio-card-meta"><span>STAGE 02 / OLYMPIAD CAREER</span><small data-bio-state="1">LOCKED</small></div>
+                      <h4>Competitive Programming &amp; Olympiad Career</h4>
+                      <p class="bio-lock-note" data-bio-lock-note="1">Complete Stage 02 to read this card.</p>
+                      <div data-bio-detail="1" hidden><p>I won Bronze in 10th grade and Gold in 11th grade in Informatics at the Republican Subject Olympiad (RFO), competed in national IOI selection rounds, and solve C++ algorithmic problems on Codeforces as TheSentro, AtCoder, and CSES.</p></div>
+                    </article>
+                    <article class="pipeline-bio" data-bio-card="2">
+                      <div class="bio-card-meta"><span>STAGE 03 / ADA UNIVERSITY</span><small data-bio-state="2">LOCKED</small></div>
+                      <h4>ADA University — Computer Science</h4>
+                      <p class="bio-lock-note" data-bio-lock-note="2">Complete Stage 03 to read this card.</p>
+                      <div data-bio-detail="2" hidden><p>I’m a first-year Bachelor of Science in Computer Science student in the School of Information Technology and Engineering at ADA University. I qualified for the ICPC Semi-Finals in Tbilisi with team “ada u 7”.</p></div>
+                    </article>
+                    <article class="pipeline-bio" data-bio-card="3">
+                      <div class="bio-card-meta"><span>STAGE 04 / HOBBIES</span><small data-bio-state="3">LOCKED</small></div>
+                      <h4>Music &amp; Hardware Tinkering</h4>
+                      <p class="bio-lock-note" data-bio-lock-note="3">Complete Stage 04 to read this card.</p>
+                      <div data-bio-detail="3" hidden><p>I enjoy Azerbaijani classical music, traditional Muğam, and Western orchestral works by Üzeyir Hacıbəyli, Fikrət Əmirov, J.S. Bach, and W.A. Mozart. I also build discrete transistor circuits on breadboards.</p></div>
+                    </article>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
 
           <section class="content-section" id="skills">
-            <span class="section-number">03</span>
+            <span class="section-number">02</span>
             <div>
               <h2>Technical skills</h2>
               <p>Tools and topics I’ve used in coursework, contests, and personal projects.</p>
@@ -105,13 +228,6 @@
             </div>
           </section>
 
-          <section class="content-section" id="beyond-code">
-            <span class="section-number">04</span>
-            <div>
-              <h2>Beyond code</h2>
-              <p>I’m studying Azerbaijani classical music, including traditional Muğam, alongside Western orchestral repertoire. Listening closely to different musical forms gives me a welcome change of pace from a screen.</p>
-            </div>
-          </section>
         </div>
       </div>
     </main>
