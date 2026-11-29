@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
+  <rect width="720" height="440" fill="#192018"/>
+  <path d="M0 350h720" stroke="#29342a"/>
+  <g fill="none" stroke="#c4f06a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M103 112v95h100m0-95v95h100m0-95v95h100"/>
+    <path d="M103 207v91h70m130-91v91h70"/>
+    <path d="M173 298h60m70 0h60"/>
+    <path d="M233 298v-58m70 58v-58m-70 58h70m-70-18 25-40m20 40 25-40"/>
+    <path d="M303 240h94m0 0v58m0-58h72"/>
+    <path d="M469 223v34m0 20v33"/>
+    <path d="M453 257h32m-32 20h32"/>
+  </g>
+  <g fill="#e1ead7">
+    <circle cx="103" cy="112" r="7"/><circle cx="203" cy="112" r="7"/><circle cx="303" cy="112" r="7"/>
+    <circle cx="397" cy="240" r="6"/><circle cx="469" cy="223" r="6"/>
+  </g>
+  <g fill="#c4f06a">
+    <rect x="76" y="95" width="54" height="32" rx="4"/><rect x="176" y="95" width="54" height="32" rx="4"/>
+    <rect x="276" y="95" width="54" height="32" rx="4"/>
+  </g>
+  <g fill="#121712" font-family="monospace" font-size="17" font-weight="bold" text-anchor="middle">
+    <text x="103" y="117">A</text><text x="203" y="117">B</text><text x="303" y="117">XOR</text>
+  </g>
+  <circle cx="469" cy="295" r="16" fill="#c4f06a" opacity=".25"/>
+  <circle cx="469" cy="295" r="7" fill="#c4f06a"/>
+  <text x="530" y="288" fill="#a1a99e" font-family="monospace" font-size="12">LED OUTPUT</text>
+  <text x="48" y="391" fill="#707970" font-family="monospace" font-size="12" letter-spacing="2">5-TRANSISTOR XOR · BREADBOARD CIRCUIT</text>
+</svg>

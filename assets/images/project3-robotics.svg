@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
+  <rect width="720" height="440" fill="#172019"/>
+  <path d="M0 337h720" stroke="#455143" stroke-width="2"/>
+  <path d="M65 337h590" stroke="#344032" stroke-dasharray="9 10" stroke-width="2"/>
+  <path d="M516 205h70v132h-70z" fill="#c4f06a" opacity=".1"/>
+  <path d="M533 223h35v96h-35z" fill="#c4f06a" opacity=".55"/>
+  <path d="M66 197c82 11 119 26 172 75" fill="none" stroke="#c4f06a" stroke-dasharray="5 8" stroke-width="3"/>
+  <path d="M72 209l20-9-3 22z" fill="#c4f06a"/>
+  <g transform="translate(192 191)">
+    <rect x="0" y="67" width="194" height="87" rx="12" fill="#dce4d5"/>
+    <rect x="31" y="22" width="117" height="75" rx="9" fill="#c4f06a"/>
+    <rect x="56" y="0" width="67" height="36" rx="7" fill="#c7d5bb"/>
+    <rect x="67" y="8" width="45" height="19" rx="3" fill="#273228"/>
+    <circle cx="35" cy="159" r="25" fill="#303a30"/><circle cx="35" cy="159" r="10" fill="#8f9b88"/>
+    <circle cx="157" cy="159" r="25" fill="#303a30"/><circle cx="157" cy="159" r="10" fill="#8f9b88"/>
+    <circle cx="87" cy="60" r="7" fill="#273228"/><circle cx="113" cy="60" r="7" fill="#273228"/>
+    <path d="M92 78h17" stroke="#273228" stroke-linecap="round" stroke-width="4"/>
+    <path d="M193 92h29v21h-29m-27-28h27" fill="none" stroke="#dce4d5" stroke-width="5"/>
+    <circle cx="228" cy="103" r="13" fill="#c4f06a" opacity=".3"/>
+    <circle cx="228" cy="103" r="5" fill="#c4f06a"/>
+  </g>
+  <path d="M430 152c25 15 43 34 56 60M423 173c16 9 28 22 37 37" fill="none" stroke="#c4f06a" stroke-linecap="round" opacity=".5" stroke-width="2"/>
+  <text x="47" y="402" fill="#707970" font-family="monospace" font-size="12" letter-spacing="2">EV3 ROBOT · AUTONOMOUS OBSTACLE AVOIDANCE</text>
+</svg>
