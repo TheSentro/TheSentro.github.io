@@ -14,17 +14,17 @@ A lightweight personal portfolio for sharing Anar's background, interests, and s
 ├── js/
 │   └── main.js             # Mobile navigation and current-year footer
 └── assets/
-    └── images/             # JPG placeholders, SVG source artwork, and favicon
+    └── images/             # Profile photo, project illustrations, and favicon
 ```
 
-The profile and project `.jpg` files are local placeholder artwork generated from the accompanying SVG source files, so the site works without external image files. Replace the `.jpg` files with your own photos when ready; the SVG source artwork can be kept or removed.
+The homepage profile photo is `assets/images/profile.jpg`. Project `.jpg` files are local placeholder artwork generated from the accompanying SVG source files.
 
 ## Technologies
 
 - Semantic HTML5
 - CSS with responsive layouts and reduced-motion support
 - Vanilla JavaScript for the mobile menu
-- SVG source artwork and JPEG placeholder images
+- SVG illustrations and JPEG project placeholders
 
 ## View locally
 
