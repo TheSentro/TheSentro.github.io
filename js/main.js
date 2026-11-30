@@ -44,6 +44,13 @@ if (journey) {
   const title = journey.querySelector("[data-journey-title]");
   const detail = journey.querySelector("[data-journey-detail]");
   const announcement = journey.querySelector("[data-journey-announcement]");
+  const interactionHint = journey.querySelector("[data-journey-interaction-hint]");
+  const interactionName = journey.querySelector("[data-journey-interaction-name]");
+  const interactionButton = journey.querySelector("[data-journey-interact]");
+  const infoCard = journey.querySelector("[data-journey-card]");
+  const infoCardTitle = journey.querySelector("[data-journey-card-title]");
+  const infoCardDetail = journey.querySelector("[data-journey-card-detail]");
+  const infoCardClose = journey.querySelector("[data-journey-card-close]");
   const floor = 300;
   const viewWidth = 960;
   const viewHeight = 360;
@@ -71,12 +78,21 @@ if (journey) {
   adaCampusImage.src = "assets/images/ada-campus-pixel.png";
   const adaCampusHeight = 270;
   const adaCampusWidth = 435;
+  const flagPositions = [
+    gaps[0][0] / 2,
+    adaPlatformCenter,
+    (gaps[1][1] + gaps[2][0]) / 2,
+    (gaps[2][1] + gaps[3][0]) / 2,
+    (gaps[3][1] + worldWidth) / 2,
+  ];
   const input = { left: false, right: false };
   const player = { x: 70, y: floor - playerHeight, velocityY: 0, grounded: true };
   let currentStage = 0;
   let checkpointX = player.x;
   let cameraX = 0;
   let finished = false;
+  let nearbyFlagIndex = -1;
+  let cardOpen = false;
 
   const setStage = (index, shouldAnnounce = true) => {
     currentStage = index;
@@ -93,7 +109,7 @@ if (journey) {
   };
 
   const jump = () => {
-    if (player.grounded) {
+    if (!cardOpen && player.grounded) {
       player.velocityY = -10.5;
       player.grounded = false;
       requestFrame();
@@ -102,9 +118,59 @@ if (journey) {
 
   const overGap = (x) => gaps.some(([start, end]) => x > start && x < end);
 
+  const updateInteraction = () => {
+    const playerCenterX = player.x + playerWidth / 2;
+    nearbyFlagIndex = player.grounded
+      ? flagPositions.findIndex((flagX, index) => index <= currentStage && Math.abs(playerCenterX - flagX) <= 72)
+      : -1;
+    const canOpenCard = nearbyFlagIndex >= 0 && !cardOpen;
+    if (interactionHint) interactionHint.hidden = !canOpenCard;
+    if (interactionName) interactionName.textContent = nearbyFlagIndex >= 0 ? stages[nearbyFlagIndex].title : "";
+    if (interactionButton) interactionButton.disabled = !canOpenCard;
+  };
+
+  const closeCard = (restoreCanvasFocus = true) => {
+    if (!cardOpen) return;
+    cardOpen = false;
+    if (infoCard) infoCard.hidden = true;
+    updateInteraction();
+    if (restoreCanvasFocus) canvas?.focus({ preventScroll: true });
+    requestFrame();
+  };
+
+  const openCard = () => {
+    if (nearbyFlagIndex < 0 || cardOpen) return;
+    const stage = stages[nearbyFlagIndex];
+    if (infoCardTitle) infoCardTitle.textContent = stage.title;
+    if (infoCardDetail) infoCardDetail.textContent = stage.detail;
+    cardOpen = true;
+    if (infoCard) infoCard.hidden = false;
+    input.left = false;
+    input.right = false;
+    updateInteraction();
+    infoCardClose?.focus({ preventScroll: true });
+  };
+
+  infoCardClose?.addEventListener("click", () => closeCard());
+  infoCard?.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+      event.preventDefault();
+      infoCardClose?.focus({ preventScroll: true });
+      return;
+    }
+    if (event.key === "Escape" || event.key.toLowerCase() === "e") {
+      event.preventDefault();
+      closeCard();
+    }
+  });
+  interactionButton?.addEventListener("click", openCard);
+
   const reset = () => {
     input.left = false;
     input.right = false;
+    cardOpen = false;
+    nearbyFlagIndex = -1;
+    if (infoCard) infoCard.hidden = true;
     player.x = 70;
     player.y = floor - playerHeight;
     player.velocityY = 0;
@@ -227,7 +293,7 @@ if (journey) {
       context.fillText(stage.short, x, floor - 95);
     }
 
-    const markerX = index === 1 ? x + adaPlatformCenter - stage.x + adaCampusWidth / 2 + 12 : x + 72;
+    const markerX = flagPositions[index] - cameraX;
     context.fillStyle = "#293a31";
     context.fillRect(markerX, floor - 60, 3, 60);
     context.fillStyle = index <= currentStage ? "#c4f06a" : "#87917f";
@@ -303,6 +369,7 @@ if (journey) {
   };
 
   const update = (frameScale) => {
+    if (cardOpen) return;
     if (input.left) player.x -= 3.4 * frameScale;
     if (input.right) player.x += 3.4 * frameScale;
     player.x = Math.max(0, Math.min(worldWidth - playerWidth, player.x));
@@ -338,6 +405,7 @@ if (journey) {
 
     const targetCameraX = Math.max(0, Math.min(worldWidth - viewWidth, player.x - viewWidth * 0.38));
     cameraX += (targetCameraX - cameraX) * (1 - 0.88 ** frameScale);
+    updateInteraction();
   };
 
   let previousFrameTime = 0;
@@ -356,6 +424,16 @@ if (journey) {
   }
 
   canvas?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && cardOpen) {
+      event.preventDefault();
+      closeCard();
+      return;
+    }
+    if (event.key.toLowerCase() === "e" && nearbyFlagIndex >= 0) {
+      event.preventDefault();
+      openCard();
+      return;
+    }
     if (["ArrowLeft", "ArrowRight", "ArrowUp", " ", "a", "A", "d", "D", "w", "W"].includes(event.key)) event.preventDefault();
     if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") input.left = true;
     if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") input.right = true;
@@ -374,6 +452,7 @@ if (journey) {
     if (direction !== "left" && direction !== "right") return;
     button.addEventListener("pointerdown", (event) => {
       event.preventDefault();
+      if (cardOpen) return;
       button.setPointerCapture(event.pointerId);
       input[direction] = true;
       requestFrame();
@@ -387,6 +466,7 @@ if (journey) {
 
   milestoneButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
+      closeCard(false);
       player.x = stages[index].x + 18;
       player.y = floor - playerHeight;
       player.velocityY = 0;

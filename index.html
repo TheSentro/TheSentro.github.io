@@ -63,20 +63,30 @@
             <button class="journey-restart" type="button" data-journey-restart>Restart journey</button>
           </div>
           <div class="journey-screen">
-            <canvas class="journey-canvas" data-journey-canvas width="960" height="360" tabindex="0" role="img" aria-label="A side-scrolling pixel-art journey. Use left and right arrow keys to move and space or up arrow to jump between milestones.">
+            <canvas class="journey-canvas" data-journey-canvas width="960" height="360" tabindex="0" role="img" aria-label="A side-scrolling pixel-art journey. Use left and right arrow keys to move, space or up arrow to jump, and E near a flag to read its milestone.">
               A side-scrolling journey through FRİTL, ADA University, informatics olympiads, ICPC, and music school.
             </canvas>
             <div class="journey-hud" aria-hidden="true">
               <span data-journey-location>FRİTL</span>
               <span data-journey-progress>01 / 05</span>
             </div>
+            <p class="journey-interaction-hint" data-journey-interaction-hint role="status" hidden>
+              <kbd>E</kbd> or <span>Open milestone</span> to read <strong data-journey-interaction-name></strong>
+            </p>
+            <section class="journey-info-card" data-journey-card role="dialog" aria-modal="true" aria-labelledby="journey-card-title" aria-describedby="journey-card-detail" hidden>
+              <p class="section-kicker">Milestone reached</p>
+              <h3 id="journey-card-title" data-journey-card-title></h3>
+              <p id="journey-card-detail" data-journey-card-detail></p>
+              <button class="journey-card-close" type="button" data-journey-card-close>Close <kbd>E</kbd> / <kbd>Esc</kbd></button>
+            </section>
           </div>
           <div class="journey-controls">
-            <p>Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>; jump with <kbd>Space</kbd> or <kbd>↑</kbd>.</p>
+            <p>Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>; jump with <kbd>Space</kbd> or <kbd>↑</kbd>. Reach a flag and press <kbd>E</kbd> to read.</p>
             <div class="journey-touch-controls" aria-label="Touch controls">
               <button type="button" data-journey-move="left" aria-label="Move left">←</button>
               <button type="button" data-journey-move="right" aria-label="Move right">→</button>
               <button type="button" data-journey-jump aria-label="Jump">Jump</button>
+              <button type="button" data-journey-interact aria-label="Open nearby milestone" disabled>Open</button>
             </div>
           </div>
           <p class="journey-announcement" data-journey-announcement role="status" aria-live="polite">Welcome! Start moving to explore your first milestone: FRİTL.</p>
