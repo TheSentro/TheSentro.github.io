@@ -52,6 +52,7 @@ if (journey) {
   const playerHeight = 36;
   const gaps = [[660, 748], [1270, 1360], [1900, 1990], [2530, 2620]];
   const stagePositions = [390, 970, 1550, 2140, 2810];
+  const adaPlatformCenter = (gaps[0][1] + gaps[1][0]) / 2;
   const stages = milestoneButtons.map((button, index) => ({
     name: button.querySelector("strong")?.textContent?.trim() ?? `Milestone ${index + 1}`,
     title: transcriptItems[index]?.querySelector("strong")?.textContent?.trim() ?? "Journey milestone",
@@ -66,6 +67,10 @@ if (journey) {
     ["#172c34", "#3c6471", "#8b9b61"],
     ["#332335", "#775166", "#b67b50"],
   ];
+  const adaCampusImage = new Image();
+  adaCampusImage.src = "assets/images/ada-campus-pixel.png";
+  const adaCampusHeight = 270;
+  const adaCampusWidth = 435;
   const input = { left: false, right: false };
   const player = { x: 70, y: floor - playerHeight, velocityY: 0, grounded: true };
   let currentStage = 0;
@@ -135,16 +140,30 @@ if (journey) {
     context.fillRect(0, floor - 18, viewWidth, 18);
   };
 
+  const drawAdaCampusImage = (x) => {
+    if (!adaCampusImage.complete || !adaCampusImage.naturalWidth) return;
+    context.save();
+    context.imageSmoothingEnabled = false;
+    context.drawImage(adaCampusImage, x - adaCampusWidth / 2, floor - adaCampusHeight, adaCampusWidth, adaCampusHeight);
+    context.restore();
+  };
+
+  adaCampusImage.addEventListener("load", () => requestFrame());
+  adaCampusImage.addEventListener("error", () => {
+    if (announcement) announcement.textContent = "The ADA pixel-art image could not be loaded.";
+  });
+
   const drawLandmark = (stage, index) => {
     const x = Math.round(stage.x - cameraX);
-    if (x < -180 || x > viewWidth + 180) return;
+    const margin = index === 1 ? 400 : 180;
+    if (x < -margin || x > viewWidth + margin) return;
 
-    if (index < 2) {
+    if (index === 0) {
       context.fillStyle = "rgba(17, 22, 18, .42)";
       context.fillRect(x - 70, floor - 70, 140, 70);
-      context.fillStyle = index === 0 ? "#d2d7b1" : "#b9d1c2";
+      context.fillStyle = "#d2d7b1";
       context.fillRect(x - 54, floor - 80, 108, 80);
-      context.fillStyle = index === 0 ? "#536c60" : "#536d84";
+      context.fillStyle = "#536c60";
       context.fillRect(x - 63, floor - 88, 126, 12);
       context.fillStyle = "#1b2822";
       context.fillRect(x - 8, floor - 38, 16, 38);
@@ -152,6 +171,8 @@ if (journey) {
         context.fillStyle = "#9cc8b3";
         context.fillRect(x - 40 + window * 30, floor - 61, 13, 14);
       }
+    } else if (index === 1) {
+      drawAdaCampusImage(x + adaPlatformCenter - stage.x);
     } else if (index === 2) {
       context.fillStyle = "#a78357";
       context.fillRect(x - 48, floor - 36, 30, 36);
@@ -199,23 +220,27 @@ if (journey) {
       context.fill();
       context.restore();
     }
-    context.fillStyle = "#142018";
-    context.font = "bold 12px monospace";
-    context.textAlign = "center";
-    context.fillText(stage.short, x, floor - 95);
+    if (index !== 1) {
+      context.fillStyle = "#142018";
+      context.font = "bold 12px monospace";
+      context.textAlign = "center";
+      context.fillText(stage.short, x, floor - 95);
+    }
 
+    const markerX = index === 1 ? x + adaPlatformCenter - stage.x + adaCampusWidth / 2 + 12 : x + 72;
     context.fillStyle = "#293a31";
-    context.fillRect(x + 72, floor - 60, 3, 60);
+    context.fillRect(markerX, floor - 60, 3, 60);
     context.fillStyle = index <= currentStage ? "#c4f06a" : "#87917f";
     context.beginPath();
-    context.moveTo(x + 75, floor - 58);
-    context.lineTo(x + 108, floor - 48);
-    context.lineTo(x + 75, floor - 35);
+    context.moveTo(markerX + 3, floor - 58);
+    context.lineTo(markerX + 36, floor - 48);
+    context.lineTo(markerX + 3, floor - 35);
     context.closePath();
     context.fill();
     context.fillStyle = "#e9eddd";
     context.font = "10px monospace";
-    context.fillText(`${String(index + 1).padStart(2, "0")}  ${stage.short}`, x + 91, floor - 18);
+    context.textAlign = "center";
+    context.fillText(`${String(index + 1).padStart(2, "0")}  ${stage.short}`, markerX + 19, floor - 18);
   };
 
   const drawGround = () => {
