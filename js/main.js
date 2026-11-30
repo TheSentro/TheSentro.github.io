@@ -78,11 +78,10 @@ if (pipeline) {
     bioCards.forEach((card, index) => {
       const isRevealed = completed[index] || quickView;
       const detail = card.querySelector(`[data-bio-detail="${index}"]`);
-      const lockNote = card.querySelector(`[data-bio-lock-note="${index}"]`);
       const state = card.querySelector(`[data-bio-state="${index}"]`);
+      card.hidden = !isRevealed;
       card.classList.toggle("is-unlocked", isRevealed);
       if (detail) detail.hidden = !isRevealed;
-      if (lockNote) lockNote.hidden = isRevealed;
       if (state) state.textContent = isRevealed ? (completed[index] ? "UNLOCKED" : "QUICK VIEW") : "LOCKED";
       if (isRevealed) visibleCards += 1;
     });
@@ -217,7 +216,7 @@ if (pipeline) {
       tile.setAttribute("aria-label", `Route tile ${index + 1}, ${horizontal ? "horizontal" : "vertical"}, rotate 90 degrees`);
     });
     if (routeFeedback) routeFeedback.textContent = aligned === 3
-      ? "Route connected from Baku to Tbilisi."
+      ? "Route connected from ADA to the ICPC Semi-Finals."
       : `${aligned} of 3 route tiles aligned.`;
     if (aligned === 3) completeStage(2);
   };
