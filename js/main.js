@@ -32,279 +32,350 @@ document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-const pipeline = document.querySelector("[data-pipeline-game]");
+const journey = document.querySelector("[data-journey-game]");
 
-if (pipeline) {
-  const stageNames = ["FRİTL", "Olympiad Career", "ADA University", "Hobbies"];
-  const stageButtons = [...pipeline.querySelectorAll("[data-stage-select]")];
-  const stagePanels = [...pipeline.querySelectorAll("[data-stage-panel]")];
-  const bioCards = [...pipeline.querySelectorAll("[data-bio-card]")];
-  const pipelineFeedback = pipeline.querySelector("[data-pipeline-feedback]");
-  const completeBadge = pipeline.querySelector("[data-complete-badge]");
-  const bioProgress = pipeline.querySelector("[data-bio-progress]");
-  const unlocked = [true, false, false, false];
-  const completed = [false, false, false, false];
-  let quickView = false;
-  let activeStage = 0;
+if (journey) {
+  const canvas = journey.querySelector("[data-journey-canvas]");
+  const context = canvas?.getContext("2d");
+  const milestoneButtons = [...journey.querySelectorAll("[data-journey-stage]")];
+  const transcriptItems = [...journey.querySelectorAll(".journey-transcript li")];
+  const locationLabel = journey.querySelector("[data-journey-location]");
+  const progressLabel = journey.querySelector("[data-journey-progress]");
+  const title = journey.querySelector("[data-journey-title]");
+  const detail = journey.querySelector("[data-journey-detail]");
+  const announcement = journey.querySelector("[data-journey-announcement]");
+  const floor = 300;
+  const viewWidth = 960;
+  const viewHeight = 360;
+  const worldWidth = 3300;
+  const playerWidth = 24;
+  const playerHeight = 36;
+  const gaps = [[660, 748], [1270, 1360], [1900, 1990], [2530, 2620]];
+  const stagePositions = [390, 970, 1550, 2140, 2810];
+  const stages = milestoneButtons.map((button, index) => ({
+    name: button.querySelector("strong")?.textContent?.trim() ?? `Milestone ${index + 1}`,
+    title: transcriptItems[index]?.querySelector("strong")?.textContent?.trim() ?? "Journey milestone",
+    detail: transcriptItems[index]?.querySelector("p")?.textContent?.trim() ?? "",
+    short: ["FRİTL", "ADA", "RFO", "ICPC", "MUSIC"][index],
+    x: stagePositions[index],
+  }));
+  const palettes = [
+    ["#172820", "#405d44", "#68834f"],
+    ["#182932", "#3b6570", "#6e9470"],
+    ["#27233b", "#63537b", "#a78357"],
+    ["#172c34", "#3c6471", "#8b9b61"],
+    ["#332335", "#775166", "#b67b50"],
+  ];
+  const input = { left: false, right: false };
+  const player = { x: 70, y: floor - playerHeight, velocityY: 0, grounded: true };
+  let currentStage = 0;
+  let checkpointX = player.x;
+  let cameraX = 0;
+  let finished = false;
 
-  const setPipelineFeedback = (message) => {
-    if (pipelineFeedback) pipelineFeedback.textContent = message;
+  const setStage = (index, shouldAnnounce = true) => {
+    currentStage = index;
+    const stage = stages[index];
+    if (locationLabel) locationLabel.textContent = stage.short;
+    if (progressLabel) progressLabel.textContent = `${String(index + 1).padStart(2, "0")} / ${String(stages.length).padStart(2, "0")}`;
+    if (title) title.textContent = stage.title;
+    if (detail) detail.textContent = stage.detail;
+    milestoneButtons.forEach((button, buttonIndex) => {
+      if (buttonIndex === index) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    if (shouldAnnounce && announcement) announcement.textContent = `Milestone ${index + 1} of ${stages.length}: ${stage.title}. ${stage.detail}`;
   };
 
-  const renderPipeline = () => {
-    stageButtons.forEach((button, index) => {
-      const item = button.closest("li");
-      const state = button.querySelector("[data-stage-state]");
-      const isActive = index === activeStage;
-      button.disabled = !unlocked[index];
-      button.toggleAttribute("aria-current", isActive);
-      if (isActive) button.setAttribute("aria-current", "step");
-      button.setAttribute(
-        "aria-label",
-        `Stage ${String(index + 1).padStart(2, "0")}: ${stageNames[index]}, ${completed[index] ? "complete" : unlocked[index] ? (isActive ? "active" : "ready") : "locked"}`,
-      );
-      item?.classList.toggle("is-active", isActive);
-      item?.classList.toggle("is-locked", !unlocked[index]);
-      item?.classList.toggle("is-ready", unlocked[index] && !isActive && !completed[index]);
-      item?.classList.toggle("is-complete", completed[index]);
-      if (state) state.textContent = completed[index] ? "DONE" : !unlocked[index] ? "LOCKED" : isActive ? "ACTIVE" : "READY";
-    });
-
-    stagePanels.forEach((panel, index) => {
-      panel.hidden = index !== activeStage;
-    });
-
-    let visibleCards = 0;
-    bioCards.forEach((card, index) => {
-      const isRevealed = completed[index] || quickView;
-      const detail = card.querySelector(`[data-bio-detail="${index}"]`);
-      const state = card.querySelector(`[data-bio-state="${index}"]`);
-      card.hidden = !isRevealed;
-      card.classList.toggle("is-unlocked", isRevealed);
-      if (detail) detail.hidden = !isRevealed;
-      if (state) state.textContent = isRevealed ? (completed[index] ? "UNLOCKED" : "QUICK VIEW") : "LOCKED";
-      if (isRevealed) visibleCards += 1;
-    });
-
-    if (bioProgress) bioProgress.textContent = `${visibleCards} / 4 cards ${quickView && !completed.every(Boolean) ? "visible" : "unlocked"}`;
-    if (completeBadge) completeBadge.hidden = !completed[3];
+  const jump = () => {
+    if (player.grounded) {
+      player.velocityY = -10.5;
+      player.grounded = false;
+      requestFrame();
+    }
   };
 
-  const selectStage = (index) => {
-    if (!unlocked[index]) return;
-    activeStage = index;
-    renderPipeline();
+  const overGap = (x) => gaps.some(([start, end]) => x > start && x < end);
+
+  const reset = () => {
+    input.left = false;
+    input.right = false;
+    player.x = 70;
+    player.y = floor - playerHeight;
+    player.velocityY = 0;
+    player.grounded = true;
+    checkpointX = player.x;
+    cameraX = 0;
+    finished = false;
+    setStage(0, false);
+    if (announcement) announcement.textContent = "Journey restarted. Move right to explore the milestones.";
   };
 
-  const completeStage = (index) => {
-    if (completed[index]) return;
-    completed[index] = true;
-    if (index < stageNames.length - 1) {
-      unlocked[index + 1] = true;
-      activeStage = index + 1;
-      setPipelineFeedback(`Stage ${String(index + 1).padStart(2, "0")} complete. Stage ${String(index + 2).padStart(2, "0")} is now active.`);
+  const drawBackground = () => {
+    const activePaletteIndex = Math.min(stages.length - 1, Math.max(0, Math.floor((cameraX + viewWidth / 2) / (worldWidth / stages.length))));
+    const palette = palettes[activePaletteIndex];
+    const gradient = context.createLinearGradient(0, 0, 0, floor);
+    gradient.addColorStop(0, palette[0]);
+    gradient.addColorStop(1, palette[1]);
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, viewWidth, floor);
+
+    context.fillStyle = "rgba(239, 218, 154, .82)";
+    context.fillRect(730, 46, 34, 34);
+    context.fillStyle = "rgba(230, 242, 210, .08)";
+    for (let index = 0; index < 8; index += 1) {
+      const x = ((index * 157 - cameraX * 0.18) % (viewWidth + 120) + viewWidth + 120) % (viewWidth + 120) - 60;
+      const height = 50 + (index % 4) * 21;
+      context.fillRect(x, floor - height - 20, 42 + (index % 3) * 17, height);
+      context.fillStyle = "rgba(240, 242, 236, .12)";
+      for (let row = 0; row < 3; row += 1) context.fillRect(x + 8 + row * 12, floor - height + 4, 4, 6);
+      context.fillStyle = "rgba(230, 242, 210, .08)";
+    }
+    context.fillStyle = "rgba(18, 30, 23, .28)";
+    context.fillRect(0, floor - 18, viewWidth, 18);
+  };
+
+  const drawLandmark = (stage, index) => {
+    const x = Math.round(stage.x - cameraX);
+    if (x < -180 || x > viewWidth + 180) return;
+
+    if (index < 2) {
+      context.fillStyle = "rgba(17, 22, 18, .42)";
+      context.fillRect(x - 70, floor - 70, 140, 70);
+      context.fillStyle = index === 0 ? "#d2d7b1" : "#b9d1c2";
+      context.fillRect(x - 54, floor - 80, 108, 80);
+      context.fillStyle = index === 0 ? "#536c60" : "#536d84";
+      context.fillRect(x - 63, floor - 88, 126, 12);
+      context.fillStyle = "#1b2822";
+      context.fillRect(x - 8, floor - 38, 16, 38);
+      for (let window = 0; window < 3; window += 1) {
+        context.fillStyle = "#9cc8b3";
+        context.fillRect(x - 40 + window * 30, floor - 61, 13, 14);
+      }
+    } else if (index === 2) {
+      context.fillStyle = "#a78357";
+      context.fillRect(x - 48, floor - 36, 30, 36);
+      context.fillStyle = "#c5a35d";
+      context.fillRect(x - 14, floor - 56, 30, 56);
+      context.fillStyle = "#89734f";
+      context.fillRect(x + 20, floor - 27, 30, 27);
+      context.fillStyle = "#f1d27c";
+      context.beginPath();
+      context.arc(x + 1, floor - 72, 9, 0, Math.PI * 2);
+      context.fill();
+    } else if (index === 3) {
+      context.fillStyle = "#263c43";
+      context.fillRect(x - 48, floor - 83, 96, 65);
+      context.fillStyle = "#9cc8b3";
+      context.fillRect(x - 42, floor - 77, 84, 52);
+      context.fillStyle = "#253628";
+      context.fillRect(x - 33, floor - 66, 42, 4);
+      context.fillRect(x - 33, floor - 55, 59, 4);
+      context.fillStyle = "#c4f06a";
+      context.fillRect(x - 33, floor - 44, 30, 4);
+      context.fillStyle = "#89948b";
+      context.beginPath();
+      context.moveTo(x - 58, floor - 18);
+      context.lineTo(x + 58, floor - 18);
+      context.lineTo(x + 44, floor - 8);
+      context.lineTo(x - 44, floor - 8);
+      context.closePath();
+      context.fill();
     } else {
-      setPipelineFeedback("All four stages solved. 100% Pipeline Complete.");
+      context.save();
+      context.translate(x, floor - 32);
+      context.rotate(-0.45);
+      context.fillStyle = "#b87a4c";
+      context.beginPath();
+      context.ellipse(0, 3, 12, 17, 0, 0, Math.PI * 2);
+      context.ellipse(0, 19, 9, 11, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#ead19a";
+      context.fillRect(-3, -52, 6, 58);
+      context.fillRect(-5, -57, 10, 8);
+      context.fillStyle = "#382e2c";
+      context.beginPath();
+      context.arc(0, 8, 2, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
     }
-    renderPipeline();
+    context.fillStyle = "#142018";
+    context.font = "bold 12px monospace";
+    context.textAlign = "center";
+    context.fillText(stage.short, x, floor - 95);
+
+    context.fillStyle = "#293a31";
+    context.fillRect(x + 72, floor - 60, 3, 60);
+    context.fillStyle = index <= currentStage ? "#c4f06a" : "#87917f";
+    context.beginPath();
+    context.moveTo(x + 75, floor - 58);
+    context.lineTo(x + 108, floor - 48);
+    context.lineTo(x + 75, floor - 35);
+    context.closePath();
+    context.fill();
+    context.fillStyle = "#e9eddd";
+    context.font = "10px monospace";
+    context.fillText(`${String(index + 1).padStart(2, "0")}  ${stage.short}`, x + 91, floor - 18);
   };
 
-  stageButtons.forEach((button) => {
-    button.addEventListener("click", () => selectStage(Number(button.dataset.stageSelect)));
-  });
-
-  pipeline.querySelector("[data-pipeline-bypass]")?.addEventListener("click", (event) => {
-    unlocked.fill(true);
-    quickView = true;
-    const button = event.currentTarget;
-    if (button instanceof HTMLButtonElement) {
-      button.textContent = "All Stages Unlocked";
-      button.disabled = true;
+  const drawGround = () => {
+    context.fillStyle = "#253628";
+    context.fillRect(0, floor, viewWidth, viewHeight - floor);
+    context.fillStyle = "#82995a";
+    context.fillRect(0, floor, viewWidth, 7);
+    context.fillStyle = "rgba(15, 23, 18, .32)";
+    for (let worldX = 0; worldX < worldWidth; worldX += 36) {
+      if (overGap(worldX + 18)) continue;
+      const screenX = worldX - cameraX;
+      if (screenX > -36 && screenX < viewWidth) context.fillRect(screenX, floor + 18 + (worldX % 3) * 8, 14, 3);
     }
-    setPipelineFeedback("Quick view enabled. All stages and bio cards are available; solve Stage 04 to complete the pipeline.");
-    renderPipeline();
+    context.fillStyle = "#17231b";
+    gaps.forEach(([start, end]) => {
+      const x = start - cameraX;
+      context.fillRect(x, floor, end - start, viewHeight - floor);
+      context.fillStyle = "#bb8059";
+      context.fillRect(x, floor, 5, 6);
+      context.fillRect(end - cameraX - 5, floor, 5, 6);
+      context.fillStyle = "#17231b";
+    });
+  };
+
+  const drawPlayer = () => {
+    const x = Math.round(player.x - cameraX);
+    const y = Math.round(player.y);
+    context.fillStyle = "rgba(12, 17, 13, .32)";
+    context.fillRect(x - 3, floor - 3, playerWidth + 6, 5);
+    context.fillStyle = "#283027";
+    context.fillRect(x + 4, y, 16, 11);
+    context.fillStyle = "#d5a77f";
+    context.fillRect(x + 6, y + 5, 12, 12);
+    context.fillStyle = "#20241f";
+    context.fillRect(x + 4, y + 3, 16, 5);
+    context.fillStyle = "#c4f06a";
+    context.fillRect(x + 3, y + 17, 18, 12);
+    context.fillStyle = "#d5a77f";
+    context.fillRect(x, y + 18, 4, 10);
+    context.fillRect(x + 20, y + 18, 4, 10);
+    context.fillStyle = "#272c27";
+    context.fillRect(x + 4, y + 29, 6, 7);
+    context.fillRect(x + 15, y + 29, 6, 7);
+  };
+
+  const draw = () => {
+    if (!context) return;
+    drawBackground();
+    for (let index = 0; index < stages.length; index += 1) drawLandmark(stages[index], index);
+    drawGround();
+    drawPlayer();
+    if (finished) {
+      context.fillStyle = "rgba(15, 20, 16, .78)";
+      context.fillRect(310, 24, 340, 42);
+      context.fillStyle = "#c4f06a";
+      context.font = "bold 16px monospace";
+      context.textAlign = "center";
+      context.fillText("JOURNEY COMPLETE!", viewWidth / 2, 51);
+    }
+  };
+
+  const update = (frameScale) => {
+    if (input.left) player.x -= 3.4 * frameScale;
+    if (input.right) player.x += 3.4 * frameScale;
+    player.x = Math.max(0, Math.min(worldWidth - playerWidth, player.x));
+
+    player.velocityY += 0.55 * frameScale;
+    player.y += player.velocityY * frameScale;
+    player.grounded = false;
+    if (!overGap(player.x + playerWidth / 2) && player.y + playerHeight >= floor && player.velocityY >= 0) {
+      player.y = floor - playerHeight;
+      player.velocityY = 0;
+      player.grounded = true;
+    }
+
+    if (player.y > viewHeight + 50) {
+      player.x = checkpointX;
+      player.y = floor - playerHeight;
+      player.velocityY = 0;
+      player.grounded = true;
+      if (announcement) announcement.textContent = `Back to ${stages[currentStage].title}. Keep going!`;
+    }
+
+    for (let index = currentStage + 1; index < stages.length; index += 1) {
+      if (player.x + playerWidth >= stages[index].x) {
+        checkpointX = stages[index].x + 30;
+        setStage(index);
+      } else break;
+    }
+
+    if (!finished && player.x >= worldWidth - 120) {
+      finished = true;
+      if (announcement) announcement.textContent = "Journey complete! Thanks for playing and learning a little about me.";
+    }
+
+    const targetCameraX = Math.max(0, Math.min(worldWidth - viewWidth, player.x - viewWidth * 0.38));
+    cameraX += (targetCameraX - cameraX) * (1 - 0.88 ** frameScale);
+  };
+
+  let previousFrameTime = 0;
+  let animationFrame = 0;
+  const frame = (time) => {
+    animationFrame = 0;
+    const frameScale = previousFrameTime ? Math.min((time - previousFrameTime) / (1000 / 60), 2) : 1;
+    previousFrameTime = time;
+    update(frameScale);
+    draw();
+    const targetCameraX = Math.max(0, Math.min(worldWidth - viewWidth, player.x - viewWidth * 0.38));
+    if (input.left || input.right || !player.grounded || Math.abs(targetCameraX - cameraX) > 0.3) requestFrame();
+  };
+  function requestFrame() {
+    if (!animationFrame) animationFrame = window.requestAnimationFrame(frame);
+  }
+
+  canvas?.addEventListener("keydown", (event) => {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", " ", "a", "A", "d", "D", "w", "W"].includes(event.key)) event.preventDefault();
+    if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") input.left = true;
+    if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") input.right = true;
+    if (event.key === "ArrowUp" || event.key === " " || event.key.toLowerCase() === "w") jump();
+    requestFrame();
   });
+  canvas?.addEventListener("keyup", (event) => {
+    if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") input.left = false;
+    if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") input.right = false;
+  });
+  canvas?.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
+  window.addEventListener("blur", () => { input.left = false; input.right = false; });
 
-  const xorInputs = { A: 0, B: 0 };
-  const xorButtons = [...pipeline.querySelectorAll("[data-xor-input]")];
-  const xorBits = [...pipeline.querySelectorAll("[data-xor-bit]")];
-  const xorTraces = [...pipeline.querySelectorAll("[data-xor-trace]")];
-  const xorLed = pipeline.querySelector("[data-xor-led]");
-  const xorOutput = pipeline.querySelector("[data-xor-output]");
-  const xorFeedback = pipeline.querySelector("[data-xor-feedback]");
+  journey.querySelectorAll("[data-journey-move]").forEach((button) => {
+    const direction = button.dataset.journeyMove;
+    if (direction !== "left" && direction !== "right") return;
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      input[direction] = true;
+      requestFrame();
+    });
+    const stop = () => { input[direction] = false; };
+    button.addEventListener("pointerup", stop);
+    button.addEventListener("pointercancel", stop);
+    button.addEventListener("lostpointercapture", stop);
+  });
+  journey.querySelector("[data-journey-jump]")?.addEventListener("click", jump);
 
-  xorButtons.forEach((button) => {
+  milestoneButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      const input = button.dataset.xorInput;
-      if (input !== "A" && input !== "B") return;
-      xorInputs[input] = xorInputs[input] ? 0 : 1;
-      const output = xorInputs.A ^ xorInputs.B;
-      button.setAttribute("aria-pressed", String(Boolean(xorInputs[input])));
-      xorBits.find((bit) => bit.dataset.xorBit === input)?.replaceChildren(String(xorInputs[input]));
-      xorTraces.forEach((trace) => {
-        const traceName = trace.dataset.xorTrace;
-        const active = traceName === "A" || traceName === "B" ? Boolean(xorInputs[traceName]) : Boolean(output);
-        trace.classList.toggle("is-on", active);
-      });
-      xorLed?.classList.toggle("is-on", Boolean(output));
-      xorLed?.setAttribute("aria-label", `XOR output is ${output}`);
-      if (xorOutput) xorOutput.textContent = String(output);
-      if (xorFeedback) xorFeedback.textContent = output
-        ? "A XOR B = 1. Output lit."
-        : "A XOR B = 0. Flip either switch to continue.";
-      if (output) completeStage(0);
+      player.x = stages[index].x + 18;
+      player.y = floor - playerHeight;
+      player.velocityY = 0;
+      player.grounded = true;
+      checkpointX = player.x;
+      finished = false;
+      setStage(index);
+      requestFrame();
     });
   });
-
-  const searchChoices = [...pipeline.querySelectorAll("[data-search-choice]")];
-  const searchFeedback = pipeline.querySelector("[data-search-feedback]");
-  const searchRetry = pipeline.querySelector("[data-search-retry]");
-  let searchTarget = Math.floor(Math.random() * 7) + 1;
-  let searchGuesses = 0;
-  let searchOver = false;
-
-  const resetSearch = () => {
-    searchTarget = Math.floor(Math.random() * 7) + 1;
-    searchGuesses = 0;
-    searchOver = false;
-    searchChoices.forEach((choice) => {
-      choice.disabled = false;
-      choice.classList.remove("is-guess", "is-found");
-      choice.removeAttribute("aria-pressed");
-    });
-    if (searchRetry) searchRetry.hidden = true;
-    if (searchFeedback) searchFeedback.textContent = "Target hidden. 3 guesses remaining.";
-  };
-
-  searchChoices.forEach((choice) => {
-    choice.addEventListener("click", () => {
-      if (searchOver) return;
-      const guess = Number(choice.dataset.searchChoice);
-      searchGuesses += 1;
-      choice.disabled = true;
-      choice.classList.add("is-guess");
-      choice.setAttribute("aria-pressed", "true");
-      if (guess === searchTarget) {
-        searchOver = true;
-        choice.classList.add("is-found");
-        searchChoices.forEach((item) => { item.disabled = true; });
-        if (searchFeedback) searchFeedback.textContent = `Found in ${searchGuesses} ${searchGuesses === 1 ? "guess" : "guesses"}!`;
-        completeStage(1);
-      } else if (searchGuesses === 3) {
-        searchOver = true;
-        searchChoices.forEach((item) => { item.disabled = true; });
-        if (searchFeedback) searchFeedback.textContent = `${guess < searchTarget ? "Too low." : "Too high."} Out of guesses. The hidden index was ${searchTarget}.`;
-        if (searchRetry) searchRetry.hidden = false;
-      } else {
-        const remaining = 3 - searchGuesses;
-        if (searchFeedback) searchFeedback.textContent = `${guess < searchTarget ? "Too low." : "Too high."} ${remaining} ${remaining === 1 ? "guess" : "guesses"} remaining.`;
-      }
-    });
+  journey.querySelector("[data-journey-restart]")?.addEventListener("click", () => {
+    reset();
+    requestFrame();
   });
-  searchRetry?.addEventListener("click", resetSearch);
-
-  const routeTiles = [...pipeline.querySelectorAll("[data-route-tile]")];
-  const routeFeedback = pipeline.querySelector("[data-route-feedback]");
-  const routeTurns = [1, 0, 1];
-  const renderRoute = () => {
-    let aligned = 0;
-    routeTiles.forEach((tile, index) => {
-      const horizontal = routeTurns[index] % 2 === 0;
-      if (horizontal) aligned += 1;
-      tile.dataset.turns = String(routeTurns[index]);
-      tile.classList.toggle("is-aligned", horizontal);
-      tile.setAttribute("aria-label", `Route tile ${index + 1}, ${horizontal ? "horizontal" : "vertical"}, rotate 90 degrees`);
-    });
-    if (routeFeedback) routeFeedback.textContent = aligned === 3
-      ? "Route connected from ADA to the ICPC Semi-Finals."
-      : `${aligned} of 3 route tiles aligned.`;
-    if (aligned === 3) completeStage(2);
-  };
-
-  routeTiles.forEach((tile, index) => {
-    tile.addEventListener("click", () => {
-      routeTurns[index] = (routeTurns[index] + 1) % 4;
-      renderRoute();
-    });
-  });
-  renderRoute();
-
-  const melodyNotes = ["do", "re", "mi", "sol"];
-  const melodyFrequencies = { do: 261.63, re: 293.66, mi: 329.63, sol: 392 };
-  const melodyPads = [...pipeline.querySelectorAll("[data-melody-pad]")];
-  const melodySteps = [...pipeline.querySelectorAll("[data-melody-step]")];
-  const melodyFeedback = pipeline.querySelector("[data-melody-feedback]");
-  let melodyProgress = 0;
-  let melodyBusy = false;
-  let audioContext;
-
-  const playTone = async (note) => {
-    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextConstructor) throw new Error("Web Audio is not supported in this browser.");
-    audioContext ??= new AudioContextConstructor();
-    if (audioContext.state === "suspended") await audioContext.resume();
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const start = audioContext.currentTime;
-    oscillator.type = "sine";
-    oscillator.frequency.value = melodyFrequencies[note];
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.12, start + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start(start);
-    oscillator.stop(start + 0.25);
-  };
-
-  const renderMelody = () => {
-    melodySteps.forEach((step, index) => {
-      step.classList.toggle("is-done", index < melodyProgress);
-      step.classList.toggle("is-current", index === melodyProgress && melodyProgress < melodyNotes.length);
-    });
-  };
-
-  melodyPads.forEach((pad) => {
-    pad.addEventListener("click", async () => {
-      if (melodyBusy) return;
-      const note = pad.dataset.melodyPad;
-      if (!note || !(note in melodyFrequencies)) return;
-      melodyBusy = true;
-      melodyPads.forEach((item) => { item.disabled = true; });
-      pad.classList.add("is-playing");
-      try {
-        await playTone(note);
-        pad.classList.remove("is-playing");
-        if (completed[3]) {
-          if (melodyFeedback) melodyFeedback.textContent = "Phrase complete. You can play the tones again.";
-          return;
-        }
-        if (note === melodyNotes[melodyProgress]) {
-          melodyProgress += 1;
-          renderMelody();
-          if (melodyProgress === melodyNotes.length) {
-            if (melodyFeedback) melodyFeedback.textContent = "Phrase complete. Stage 04 solved.";
-            completeStage(3);
-          } else if (melodyFeedback) {
-            melodyFeedback.textContent = `${melodyProgress} of 4 notes played.`;
-          }
-        } else {
-          melodyProgress = note === melodyNotes[0] ? 1 : 0;
-          renderMelody();
-          if (melodyFeedback) melodyFeedback.textContent = melodyProgress
-            ? "Correct first note. Continue with Re."
-            : "Not that note. The phrase has reset; start with Do / Mayə.";
-        }
-      } catch (error) {
-        if (melodyFeedback) melodyFeedback.textContent = `Audio playback failed: ${error instanceof Error ? error.message : "unknown error"}`;
-      } finally {
-        pad.classList.remove("is-playing");
-        melodyBusy = false;
-        melodyPads.forEach((item) => { item.disabled = false; });
-      }
-    });
-  });
-
-  renderPipeline();
+  setStage(0, false);
+  draw();
 }

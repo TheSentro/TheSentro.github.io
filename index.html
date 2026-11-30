@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Meet Anar Tosayev, explore his projects, and play a four-stage interactive bio pipeline.">
+    <meta name="description" content="Meet Anar Tosayev through a playable 2D journey from FRİTL to ADA University, programming contests, and music school.">
     <meta name="theme-color" content="#111311">
     <title>Anar Tosayev — Computer Science Student</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
           <p class="hero-lede">I’m a first-year Computer Science student at ADA University. I enjoy working through algorithms, competing in programming contests, and building software that solves practical problems.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#execution-pipeline">Play the pipeline <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#my-journey">Play my journey <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="about.html">A little more about me <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-meta">
@@ -51,170 +51,56 @@
         </div>
       </section>
 
-      <section class="home-pipeline container" id="execution-pipeline">
-        <header class="home-pipeline-heading">
-          <p class="eyebrow">A background process / interactive</p>
-          <h2>4-Stage Execution Pipeline</h2>
-          <p>Complete each small challenge to open the next stage and reveal its bio card.</p>
+      <section class="home-journey container" id="my-journey">
+        <header class="home-journey-heading">
+          <p class="eyebrow">A playable bio / 2D side-scroller</p>
+          <h2>My Journey, Level by Level</h2>
+          <p>Run through the milestones that brought me from FRİTL to ADA, programming contests, and music school.</p>
         </header>
-        <div class="pipeline-game" data-pipeline-game>
-          <div class="pipeline-toolbar">
-            <p class="section-kicker">Four stages / one profile</p>
-            <div class="pipeline-toolbar-actions">
-              <span class="complete-badge" data-complete-badge hidden>100% Pipeline Complete</span>
-              <button class="pipeline-bypass" type="button" data-pipeline-bypass>Unlock All Stages (Quick View)</button>
+        <div class="journey-game" data-journey-game>
+          <div class="journey-toolbar">
+            <p class="section-kicker">Anar’s journey <span aria-hidden="true">/</span> Baku, Azerbaijan</p>
+            <button class="journey-restart" type="button" data-journey-restart>Restart journey</button>
+          </div>
+          <div class="journey-screen">
+            <canvas class="journey-canvas" data-journey-canvas width="960" height="360" tabindex="0" role="img" aria-label="A side-scrolling pixel-art journey. Use left and right arrow keys to move and space or up arrow to jump between milestones.">
+              A side-scrolling journey through FRİTL, ADA University, informatics olympiads, ICPC, and music school.
+            </canvas>
+            <div class="journey-hud" aria-hidden="true">
+              <span data-journey-location>FRİTL</span>
+              <span data-journey-progress>01 / 05</span>
             </div>
           </div>
-
-          <ol class="pipeline-steps" aria-label="Execution pipeline stages">
-            <li class="is-active">
-              <button type="button" data-stage-select="0" aria-current="step" aria-label="Stage 01: FRİTL, active">
-                <span>Stage 01</span><strong>FRİTL</strong><small data-stage-state="0">ACTIVE</small>
-              </button>
-            </li>
-            <li class="is-locked">
-              <button type="button" data-stage-select="1" aria-label="Stage 02: Olympiad Career, locked" disabled>
-                <span>Stage 02</span><strong>Olympiad Career</strong><small data-stage-state="1">LOCKED</small>
-              </button>
-            </li>
-            <li class="is-locked">
-              <button type="button" data-stage-select="2" aria-label="Stage 03: ADA University, locked" disabled>
-                <span>Stage 03</span><strong>ADA University</strong><small data-stage-state="2">LOCKED</small>
-              </button>
-            </li>
-            <li class="is-locked">
-              <button type="button" data-stage-select="3" aria-label="Stage 04: Hobbies, locked" disabled>
-                <span>Stage 04</span><strong>Hobbies</strong><small data-stage-state="3">LOCKED</small>
-              </button>
-            </li>
+          <div class="journey-controls">
+            <p>Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>; jump with <kbd>Space</kbd> or <kbd>↑</kbd>.</p>
+            <div class="journey-touch-controls" aria-label="Touch controls">
+              <button type="button" data-journey-move="left" aria-label="Move left">←</button>
+              <button type="button" data-journey-move="right" aria-label="Move right">→</button>
+              <button type="button" data-journey-jump aria-label="Jump">Jump</button>
+            </div>
+          </div>
+          <p class="journey-announcement" data-journey-announcement role="status" aria-live="polite">Welcome! Start moving to explore your first milestone: FRİTL.</p>
+          <div class="journey-story">
+            <div class="journey-current">
+              <p class="section-kicker">Current milestone</p>
+              <h3 data-journey-title>FRİTL</h3>
+              <p data-journey-detail>I studied at FRİTL, the Physics, Mathematics and Informatics Lyceum, where I built my foundations in problem-solving.</p>
+            </div>
+            <ol class="journey-milestones" aria-label="Journey milestones">
+              <li><button type="button" data-journey-stage="0" aria-current="step"><span>01</span><strong>FRİTL</strong><small>School</small></button></li>
+              <li><button type="button" data-journey-stage="1"><span>02</span><strong>ADA</strong><small>Computer Science</small></button></li>
+              <li><button type="button" data-journey-stage="2"><span>03</span><strong>RFO</strong><small>Bronze → Gold</small></button></li>
+              <li><button type="button" data-journey-stage="3"><span>04</span><strong>ICPC</strong><small>Team U 7</small></button></li>
+              <li><button type="button" data-journey-stage="4"><span>05</span><strong>Music</strong><small>Guitar &amp; theory</small></button></li>
+            </ol>
+          </div>
+          <ol class="journey-transcript" aria-label="All journey milestones">
+            <li><strong>FRİTL</strong><p>I studied at FRİTL, the Physics, Mathematics and Informatics Lyceum, building a strong foundation in problem-solving.</p></li>
+            <li><strong>ADA University</strong><p>I was admitted to ADA University to study Computer Science.</p></li>
+            <li><strong>Republican Subject Olympiad (RFO)</strong><p>I earned Bronze in Informatics in 10th grade, then Gold in 11th grade.</p></li>
+            <li><strong>ICPC Semi-Finals</strong><p>As part of ADA team U 7, I qualified for the ICPC Semi-Finals.</p></li>
+            <li><strong>Music school</strong><p>I studied at music school, where I learned guitar and music theory.</p></li>
           </ol>
-
-          <div class="pipeline-console">
-            <section class="pipeline-stage" data-stage-panel="0" aria-labelledby="stage-one-title">
-              <div class="stage-heading">
-                <div><p class="section-kicker">Stage 01 / FRİTL</p><h3 id="stage-one-title">One signal, not two</h3></div>
-                <span class="stage-chip">XOR</span>
-              </div>
-              <p>Set exactly one input to 1 to light the output.</p>
-              <div class="xor-puzzle">
-                <div class="xor-inputs" role="group" aria-label="XOR puzzle inputs">
-                  <button class="xor-switch" type="button" data-xor-input="A" aria-pressed="false">
-                    <span>Input A</span><strong data-xor-bit="A">0</strong><i aria-hidden="true"></i>
-                  </button>
-                  <button class="xor-switch" type="button" data-xor-input="B" aria-pressed="false">
-                    <span>Input B</span><strong data-xor-bit="B">0</strong><i aria-hidden="true"></i>
-                  </button>
-                </div>
-                <svg class="xor-diagram" viewBox="0 0 210 82" role="img" aria-label="Two inputs feed an XOR gate and an output LED">
-                  <path class="xor-trace" data-xor-trace="A" d="M4 20h60"></path>
-                  <path class="xor-trace" data-xor-trace="B" d="M4 62h60"></path>
-                  <path class="xor-gate" d="M68 7q28 34 0 68m9-68q28 34 0 68m0-68h32a34 34 0 0 1 0 68H77"></path>
-                  <path class="xor-trace" data-xor-trace="output" d="M110 41h78"></path>
-                  <text x="88" y="44" text-anchor="middle">XOR</text>
-                </svg>
-                <div class="xor-led" data-xor-led aria-label="XOR output is 0">
-                  <i></i><span>LED</span><strong data-xor-output>0</strong>
-                </div>
-              </div>
-              <p class="puzzle-feedback" data-xor-feedback role="status" aria-live="polite">A XOR B = 0. Flip either switch to continue.</p>
-            </section>
-
-            <section class="pipeline-stage" data-stage-panel="1" aria-labelledby="stage-two-title" hidden>
-              <div class="stage-heading">
-                <div><p class="section-kicker">Stage 02 / Olympiad Career</p><h3 id="stage-two-title">Find the hidden index</h3></div>
-                <span class="stage-chip">BINARY SEARCH</span>
-              </div>
-              <p>Pick the hidden target in the sorted array. You have 3 guesses.</p>
-              <div class="search-array" role="group" aria-label="Sorted indices 1 through 7">
-                <button type="button" data-search-choice="1">1</button>
-                <button type="button" data-search-choice="2">2</button>
-                <button type="button" data-search-choice="3">3</button>
-                <button type="button" data-search-choice="4">4</button>
-                <button type="button" data-search-choice="5">5</button>
-                <button type="button" data-search-choice="6">6</button>
-                <button type="button" data-search-choice="7">7</button>
-              </div>
-              <div class="search-footer">
-                <p class="puzzle-feedback" data-search-feedback role="status" aria-live="polite">Target hidden. 3 guesses remaining.</p>
-                <button class="puzzle-retry" type="button" data-search-retry hidden>Retry</button>
-              </div>
-            </section>
-
-            <section class="pipeline-stage" data-stage-panel="2" aria-labelledby="stage-three-title" hidden>
-              <div class="stage-heading">
-                <div><p class="section-kicker">Stage 03 / ADA University</p><h3 id="stage-three-title">Connect the route</h3></div>
-                <span class="stage-chip">ROUTE CONNECTOR</span>
-              </div>
-              <p>Rotate each tile until the signal runs straight from ADA to the ICPC Semi-Finals.</p>
-              <div class="route-labels"><span>ADA <small>Baku</small></span><span>ICPC Semi-Finals</span></div>
-              <div class="route-track" role="group" aria-label="Rotate the three route tiles to make a straight path">
-                <button class="route-tile" type="button" data-route-tile="0" aria-label="Route tile 1, vertical, rotate 90 degrees">
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32h50"></path></svg>
-                </button>
-                <span class="route-connector" aria-hidden="true"></span>
-                <button class="route-tile" type="button" data-route-tile="1" aria-label="Route tile 2, horizontal, rotate 90 degrees">
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32h50"></path></svg>
-                </button>
-                <span class="route-connector" aria-hidden="true"></span>
-                <button class="route-tile" type="button" data-route-tile="2" aria-label="Route tile 3, vertical, rotate 90 degrees">
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32h50"></path></svg>
-                </button>
-              </div>
-              <p class="puzzle-feedback" data-route-feedback role="status" aria-live="polite">0 of 3 route tiles aligned.</p>
-            </section>
-
-            <section class="pipeline-stage" data-stage-panel="3" aria-labelledby="stage-four-title" hidden>
-              <div class="stage-heading">
-                <div><p class="section-kicker">Stage 04 / Hobbies</p><h3 id="stage-four-title">Play the phrase</h3></div>
-                <span class="stage-chip">WEB AUDIO</span>
-              </div>
-              <p>Tap the pads in order: Do, Re, Mi, Sol. Each pad plays a synthesized tone.</p>
-              <ol class="melody-sequence" aria-label="Melody pattern: Do, Re, Mi, Sol">
-                <li class="is-current" data-melody-step="0"><span>1</span><small>Do / Mayə</small></li>
-                <li data-melody-step="1"><span>2</span><small>Re</small></li>
-                <li data-melody-step="2"><span>3</span><small>Mi</small></li>
-                <li data-melody-step="3"><span>4</span><small>Sol</small></li>
-              </ol>
-              <div class="melody-pads" role="group" aria-label="Musical tone pads">
-                <button type="button" data-melody-pad="do"><span>Do</span><small>Mayə</small></button>
-                <button type="button" data-melody-pad="re"><span>Re</span></button>
-                <button type="button" data-melody-pad="mi"><span>Mi</span></button>
-                <button type="button" data-melody-pad="sol"><span>Sol</span></button>
-              </div>
-              <p class="puzzle-feedback" data-melody-feedback role="status" aria-live="polite">Tap Do / Mayə to begin the phrase.</p>
-            </section>
-          </div>
-
-          <p class="pipeline-feedback" data-pipeline-feedback role="status" aria-live="polite">Stage 01 is active. Solve the XOR puzzle to continue.</p>
-
-          <div class="pipeline-bios" id="pipeline-bios">
-            <div class="pipeline-bios-heading">
-              <div><p class="section-kicker">Pipeline output</p><h3>About me, stage by stage</h3></div>
-              <span data-bio-progress>0 / 4 cards</span>
-            </div>
-            <div class="pipeline-bio-grid">
-              <article class="pipeline-bio" data-bio-card="0" hidden>
-                <div class="bio-card-meta"><span>STAGE 01 / FRİTL</span><small data-bio-state="0">LOCKED</small></div>
-                <h4>FRİTL — Physics, Mathematics &amp; Informatics Lyceum</h4>
-                <div data-bio-detail="0" hidden><p>My secondary education at FRİTL built a strong foundation in mathematics, physics, and algorithmic thinking.</p></div>
-              </article>
-              <article class="pipeline-bio" data-bio-card="1" hidden>
-                <div class="bio-card-meta"><span>STAGE 02 / OLYMPIAD CAREER</span><small data-bio-state="1">LOCKED</small></div>
-                <h4>Competitive Programming &amp; Olympiad Career</h4>
-                <div data-bio-detail="1" hidden><p>I won Bronze in 10th grade and Gold in 11th grade in Informatics at the Republican Subject Olympiad (RFO), competed in national IOI selection rounds, and solve C++ algorithmic problems on Codeforces as TheSentro, AtCoder, and CSES.</p></div>
-              </article>
-              <article class="pipeline-bio" data-bio-card="2" hidden>
-                <div class="bio-card-meta"><span>STAGE 03 / ADA UNIVERSITY</span><small data-bio-state="2">LOCKED</small></div>
-                <h4>ADA University — Computer Science</h4>
-                <div data-bio-detail="2" hidden><p>I’m a first-year Bachelor of Science in Computer Science student in the School of Information Technology and Engineering at ADA University. I qualified for the ICPC Semi-Finals with team “ada u 7”.</p></div>
-              </article>
-              <article class="pipeline-bio" data-bio-card="3" hidden>
-                <div class="bio-card-meta"><span>STAGE 04 / HOBBIES</span><small data-bio-state="3">LOCKED</small></div>
-                <h4>Music &amp; Hardware Tinkering</h4>
-                <div data-bio-detail="3" hidden><p>I enjoy Azerbaijani classical music, traditional Muğam, and Western orchestral works by Üzeyir Hacıbəyli, Fikrət Əmirov, J.S. Bach, and W.A. Mozart. I also build discrete transistor circuits on breadboards.</p></div>
-              </article>
-            </div>
-          </div>
         </div>
       </section>
 

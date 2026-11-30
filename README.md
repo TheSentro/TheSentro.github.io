@@ -12,7 +12,7 @@ A lightweight personal portfolio for sharing Anar's background, interests, and s
 ├── css/
 │   └── style.css           # Shared responsive styles
 ├── js/
-│   └── main.js             # Mobile navigation, footer year, and pipeline puzzles
+│   └── main.js             # Mobile navigation, footer year, and 2D journey game
 └── assets/
     └── images/             # Profile photo, project illustrations, and favicon
 ```
@@ -23,7 +23,7 @@ The homepage profile photo is `assets/images/profile.jpg`. Project `.jpg` files 
 
 - Semantic HTML5
 - CSS with responsive layouts and reduced-motion support
-- Vanilla JavaScript for the mobile menu and homepage's four-stage interactive bio pipeline
+- Vanilla JavaScript for the mobile menu and homepage's keyboard/touch-controlled 2D journey game
 - SVG illustrations and JPEG project placeholders
 
 ## View locally
