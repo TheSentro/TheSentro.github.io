@@ -78,6 +78,8 @@ if (journey) {
   adaCampusImage.src = "assets/images/ada-campus-pixel.png";
   const adaCampusHeight = 270;
   const adaCampusWidth = 435;
+  const playerImage = new Image();
+  playerImage.src = "assets/images/player-pixel.png";
   const flagPositions = [
     gaps[0][0] / 2,
     adaPlatformCenter,
@@ -219,6 +221,11 @@ if (journey) {
     if (announcement) announcement.textContent = "The ADA pixel-art image could not be loaded.";
   });
 
+  playerImage.addEventListener("load", () => requestFrame());
+  playerImage.addEventListener("error", () => {
+    if (announcement) announcement.textContent = "The player pixel-art image could not be loaded.";
+  });
+
   const drawLandmark = (stage, index) => {
     const x = Math.round(stage.x - cameraX);
     const margin = index === 1 ? 400 : 180;
@@ -336,20 +343,12 @@ if (journey) {
     const y = Math.round(player.y);
     context.fillStyle = "rgba(12, 17, 13, .32)";
     context.fillRect(x - 3, floor - 3, playerWidth + 6, 5);
-    context.fillStyle = "#283027";
-    context.fillRect(x + 4, y, 16, 11);
-    context.fillStyle = "#d5a77f";
-    context.fillRect(x + 6, y + 5, 12, 12);
-    context.fillStyle = "#20241f";
-    context.fillRect(x + 4, y + 3, 16, 5);
-    context.fillStyle = "#c4f06a";
-    context.fillRect(x + 3, y + 17, 18, 12);
-    context.fillStyle = "#d5a77f";
-    context.fillRect(x, y + 18, 4, 10);
-    context.fillRect(x + 20, y + 18, 4, 10);
-    context.fillStyle = "#272c27";
-    context.fillRect(x + 4, y + 29, 6, 7);
-    context.fillRect(x + 15, y + 29, 6, 7);
+    if (!playerImage.complete || !playerImage.naturalWidth) return;
+    const spriteWidth = playerHeight * (playerImage.naturalWidth / playerImage.naturalHeight);
+    context.save();
+    context.imageSmoothingEnabled = false;
+    context.drawImage(playerImage, x + (playerWidth - spriteWidth) / 2, y, spriteWidth, playerHeight);
+    context.restore();
   };
 
   const draw = () => {
