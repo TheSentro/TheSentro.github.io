@@ -81,7 +81,7 @@ if (journey) {
   const fritlCampusImage = new Image();
   fritlCampusImage.src = "assets/images/fritl-campus-pixel.png";
   const fritlCampusWidth = 540;
-  const fritlCampusHeight = 192;
+  const fritlCampusHeight = 191;
   const playerImage = new Image();
   playerImage.src = "assets/images/player-pixel.png";
   const flagPositions = [
