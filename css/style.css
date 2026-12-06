@@ -72,12 +72,10 @@ h1 span { color: var(--accent); }
 .text-link:hover, .arrow-link:hover { color: var(--accent); }
 .hero-meta { display: flex; flex-direction: column; gap: 5px; margin-top: 57px; padding-left: 14px; border-left: 1px solid var(--accent); color: var(--subtle); font: 11px/1.6 var(--font-mono); letter-spacing: .03em; text-transform: uppercase; }
 .hero-meta .meta-value { color: var(--muted); }
-.portrait-wrap { position: relative; width: min(100%, 370px); justify-self: end; padding: 20px 20px 28px 0; }
+.portrait-wrap { position: relative; width: min(100%, 370px); justify-self: end; }
 .portrait-frame { position: relative; aspect-ratio: 4 / 4.7; overflow: hidden; background: #20291d; }
 .portrait-frame::after { position: absolute; inset: 12px -12px -12px 12px; z-index: -1; border: 1px solid rgba(196,240,106,.38); content: ""; }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.portrait-note { position: absolute; right: -25px; bottom: 57px; padding: 11px 15px; background: var(--accent); color: #141710; font: 500 10px/1.4 var(--font-mono); letter-spacing: -.03em; }
-.portrait-index { position: absolute; top: 2px; right: 0; color: var(--subtle); font: 10px var(--font-mono); }
 .home-bottom { display: grid; grid-template-columns: .8fr 2.2fr .8fr; align-items: center; gap: 26px; padding-block: 28px 35px; border-top: 1px solid var(--line); }
 .home-bottom .section-kicker { margin: 0; }
 .home-summary { max-width: 630px; margin: 0; color: var(--muted); font-size: 15px; }
@@ -169,7 +167,6 @@ h1 span { color: var(--accent); }
   .container { width: min(var(--container), calc(100% - 44px)); }
   .hero { min-height: 570px; grid-template-columns: 1.1fr .8fr; gap: 6%; padding-block: 68px; }
   .hero h1 { font-size: clamp(43px, 7vw, 62px); }
-  .portrait-note { right: -10px; }
   .home-bottom { grid-template-columns: 1fr 2.2fr; }
   .home-journey { padding-block: 55px 60px; }
   .arrow-link { grid-column: 2; justify-self: start; }
@@ -192,7 +189,6 @@ h1 span { color: var(--accent); }
   .hero-lede { font-size: 16px; }
   .hero-meta { margin-top: 40px; }
   .portrait-wrap { width: min(76%, 330px); justify-self: center; margin-right: 20px; }
-  .portrait-note { right: -20px; }
   .home-bottom { grid-template-columns: 1fr; gap: 12px; padding-block: 24px 30px; }
   .home-journey { padding-block: 45px 48px; }
   .home-bottom .section-kicker { margin-bottom: 0; }
