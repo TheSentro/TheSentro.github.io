@@ -323,10 +323,12 @@ if (journey) {
     context.lineTo(markerX + 3, floor - 35);
     context.closePath();
     context.fill();
-    context.fillStyle = "#e9eddd";
-    context.font = "10px monospace";
-    context.textAlign = "center";
-    context.fillText(`${String(index + 1).padStart(2, "0")}  ${stage.short}`, markerX + 19, floor - 18);
+    if (index > 1) {
+      context.fillStyle = "#e9eddd";
+      context.font = "10px monospace";
+      context.textAlign = "center";
+      context.fillText(`${String(index + 1).padStart(2, "0")}  ${stage.short}`, markerX + 19, floor - 18);
+    }
   };
 
   const drawGround = () => {
