@@ -78,6 +78,10 @@ if (journey) {
   adaCampusImage.src = "assets/images/ada-campus-pixel.png";
   const adaCampusHeight = 270;
   const adaCampusWidth = 435;
+  const fritlCampusImage = new Image();
+  fritlCampusImage.src = "assets/images/fritl-campus-pixel.png";
+  const fritlCampusWidth = 540;
+  const fritlCampusHeight = 192;
   const playerImage = new Image();
   playerImage.src = "assets/images/player-pixel.png";
   const flagPositions = [
@@ -216,9 +220,28 @@ if (journey) {
     context.restore();
   };
 
+  const drawFritlCampusImage = (x) => {
+    if (!fritlCampusImage.complete || !fritlCampusImage.naturalWidth) return;
+    context.save();
+    context.imageSmoothingEnabled = false;
+    context.drawImage(
+      fritlCampusImage,
+      Math.round(x - fritlCampusWidth / 2),
+      floor - fritlCampusHeight,
+      fritlCampusWidth,
+      fritlCampusHeight
+    );
+    context.restore();
+  };
+
   adaCampusImage.addEventListener("load", () => requestFrame());
   adaCampusImage.addEventListener("error", () => {
     if (announcement) announcement.textContent = "The ADA pixel-art image could not be loaded.";
+  });
+
+  fritlCampusImage.addEventListener("load", () => requestFrame());
+  fritlCampusImage.addEventListener("error", () => {
+    if (announcement) announcement.textContent = "The FRİTL pixel-art image could not be loaded.";
   });
 
   playerImage.addEventListener("load", () => requestFrame());
@@ -228,22 +251,11 @@ if (journey) {
 
   const drawLandmark = (stage, index) => {
     const x = Math.round(stage.x - cameraX);
-    const margin = index === 1 ? 400 : 180;
+    const margin = index === 0 ? fritlCampusWidth / 2 : index === 1 ? 400 : 180;
     if (x < -margin || x > viewWidth + margin) return;
 
     if (index === 0) {
-      context.fillStyle = "rgba(17, 22, 18, .42)";
-      context.fillRect(x - 70, floor - 70, 140, 70);
-      context.fillStyle = "#d2d7b1";
-      context.fillRect(x - 54, floor - 80, 108, 80);
-      context.fillStyle = "#536c60";
-      context.fillRect(x - 63, floor - 88, 126, 12);
-      context.fillStyle = "#1b2822";
-      context.fillRect(x - 8, floor - 38, 16, 38);
-      for (let window = 0; window < 3; window += 1) {
-        context.fillStyle = "#9cc8b3";
-        context.fillRect(x - 40 + window * 30, floor - 61, 13, 14);
-      }
+      drawFritlCampusImage(x);
     } else if (index === 1) {
       drawAdaCampusImage(x + adaPlatformCenter - stage.x);
     } else if (index === 2) {
@@ -294,10 +306,11 @@ if (journey) {
       context.restore();
     }
     if (index !== 1) {
-      context.fillStyle = "#142018";
+      context.fillStyle = index === 0 ? "#e9eddd" : "#142018";
       context.font = "bold 12px monospace";
       context.textAlign = "center";
-      context.fillText(stage.short, x, floor - 95);
+      const labelY = index === 0 ? floor - fritlCampusHeight - 8 : floor - 95;
+      context.fillText(stage.short, x, labelY);
     }
 
     const markerX = flagPositions[index] - cameraX;
@@ -341,13 +354,10 @@ if (journey) {
   const drawPlayer = () => {
     const x = Math.round(player.x - cameraX);
     const y = Math.round(player.y);
-    context.fillStyle = "rgba(12, 17, 13, .32)";
-    context.fillRect(x - 3, floor - 3, playerWidth + 6, 5);
     if (!playerImage.complete || !playerImage.naturalWidth) return;
-    const spriteWidth = playerHeight * (playerImage.naturalWidth / playerImage.naturalHeight);
     context.save();
     context.imageSmoothingEnabled = false;
-    context.drawImage(playerImage, x + (playerWidth - spriteWidth) / 2, y, spriteWidth, playerHeight);
+    context.drawImage(playerImage, x, y, playerWidth, playerHeight);
     context.restore();
   };
 
