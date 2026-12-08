@@ -3,14 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore Anar Tosayev's background, education, and technical skills.">
+    <meta name="description" content="Anar Tosayev's computer science background, competitive programming results, and skills.">
     <meta name="theme-color" content="#111311">
     <title>About — Anar Tosayev</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
   </head>
-  <body>
+  <body class="about-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
@@ -26,25 +29,103 @@
       </div>
     </header>
 
-    <main id="main" class="container page-main">
-      <header class="page-heading">
-        <p class="eyebrow">A bit about me</p>
-        <h1>Learning, <span>one problem at a time.</span></h1>
-        <p class="page-intro">I’m a Computer Science student drawn to careful problem-solving, the craft of building software, and the ideas behind how computers work.</p>
-      </header>
+    <main id="main" class="container page-main about-main">
+      <section class="judge-hero" aria-labelledby="problem-title">
+        <header class="judge-intro">
+          <p class="judge-label">Problem statement</p>
+          <h1 id="problem-title">Problem: Who is Anar Tosayev?</h1>
+          <p class="problem-statement">Anar Tosayev is a first-year Computer Science student at ADA University in Baku. He enjoys careful problem-solving and competitive programming. The tests below show what he can do.</p>
+          <div class="problem-constraints" aria-label="Problem constraints">
+            <p>Time limit: 4 years at ADA</p>
+            <p>Memory limit: as much as it takes</p>
+          </div>
+        </header>
 
-      <section class="content-section about-skills" id="skills">
-        <span class="section-number">01</span>
-        <div>
-          <h2>Technical skills</h2>
-          <p>Tools and topics I’ve used in coursework, contests, and personal projects.</p>
-          <div class="skill-grid">
-            <div><h3>C++</h3><p>Algorithms &amp; data structures</p></div>
-            <div><h3>Java</h3><p>Object-oriented programming</p></div>
-            <div><h3>Python</h3><p>Scripting and problem-solving</p></div>
-            <div><h3>Web</h3><p>HTML, CSS &amp; JavaScript</p></div>
-            <div><h3>Developer tools</h3><p>Git &amp; GitHub</p></div>
-            <div><h3>Digital logic</h3><p>Logic design and circuits</p></div>
+        <section class="verdict-card" aria-label="Skills test cases">
+          <div class="verdict-heading">
+            <h2>Test suite</h2>
+            <p class="judge-status is-accepted" id="judge-status" role="status" aria-live="polite" aria-atomic="true">Accepted</p>
+          </div>
+          <ol class="test-cases">
+            <li class="test-case is-passed" data-test-case>
+              <span class="test-number">#1</span>
+              <div class="test-description"><h3>C++</h3><p>algorithms and data structures</p></div>
+              <span class="test-mark" aria-hidden="true">✓</span>
+            </li>
+            <li class="test-case is-passed" data-test-case>
+              <span class="test-number">#2</span>
+              <div class="test-description"><h3>Java</h3><p>object-oriented programming</p></div>
+              <span class="test-mark" aria-hidden="true">✓</span>
+            </li>
+            <li class="test-case is-passed" data-test-case>
+              <span class="test-number">#3</span>
+              <div class="test-description"><h3>Python</h3><p>scripting and problem-solving</p></div>
+              <span class="test-mark" aria-hidden="true">✓</span>
+            </li>
+            <li class="test-case is-passed" data-test-case>
+              <span class="test-number">#4</span>
+              <div class="test-description"><h3>Web</h3><p>HTML, CSS and JavaScript</p></div>
+              <span class="test-mark" aria-hidden="true">✓</span>
+            </li>
+            <li class="test-case is-passed" data-test-case>
+              <span class="test-number">#5</span>
+              <div class="test-description"><h3>Git and GitHub</h3><p>version control</p></div>
+              <span class="test-mark" aria-hidden="true">✓</span>
+            </li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="about-section submissions" aria-labelledby="submissions-title">
+        <header class="section-heading">
+          <p class="section-index">01 / Results</p>
+          <h2 id="submissions-title">Submission history</h2>
+        </header>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Submission history table">
+          <table class="submissions-table">
+            <thead>
+              <tr><th scope="col">Contest</th><th scope="col">Stage</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Republican Subject Olympiad, Informatics<p class="contest-detail">He earned Bronze in Informatics in 10th grade.</p></td>
+                <td>10th grade</td>
+                <td><span class="contest-result"><span class="result-dot result-dot--bronze" aria-hidden="true"></span>Bronze</span></td>
+              </tr>
+              <tr>
+                <td>Republican Subject Olympiad, Informatics<p class="contest-detail">He earned Gold in Informatics in 11th grade.</p></td>
+                <td>11th grade</td>
+                <td><span class="contest-result"><span class="result-dot result-dot--gold" aria-hidden="true"></span>Gold</span></td>
+              </tr>
+              <tr>
+                <td>ICPC<p class="contest-detail">As part of ADA team U 7, he qualified for the Semi-Finals.</p></td>
+                <td>Semi-Finals, ADA team U 7</td>
+                <td><span class="contest-result"><span class="result-dot result-dot--qualified" aria-hidden="true"></span>Qualified</span></td>
+              </tr>
+              <tr>
+                <td>APIO 2026<p class="contest-detail">He participated in the Asia-Pacific Informatics Olympiad.</p></td>
+                <td>Asia-Pacific Informatics Olympiad</td>
+                <td><span class="contest-result"><span class="result-dot result-dot--participant" aria-hidden="true"></span>Participant</span></td>
+              </tr>
+              <tr>
+                <td><a class="contest-link" href="https://codeforces.com/profile/TheSentro" target="_blank" rel="noopener noreferrer">Codeforces (handle: TheSentro)</a><p class="contest-detail">He holds an Expert rating in rated contests.</p></td>
+                <td>Rated contests</td>
+                <td><span class="contest-result"><span class="result-dot result-dot--expert" aria-hidden="true"></span>Expert</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="about-section contact-section" aria-labelledby="contact-title">
+        <div class="contact-card">
+          <div>
+            <p class="section-index">02 / Contact</p>
+            <h2 id="contact-title">Submit a message</h2>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-button contact-button-primary" href="https://www.linkedin.com/in/anar-tosayev-99075a370/" target="_blank" rel="noopener noreferrer">Message on LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="contact-button" href="https://github.com/TheSentro" target="_blank" rel="noopener noreferrer">See GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -55,7 +136,7 @@
         <p>© <span data-year>2026</span> Anar Tosayev</p>
         <p class="footer-note">Made with care in Baku.</p>
         <div class="social-links">
-          <a href="https://github.com/YOUR_USERNAME/YOUR_USERNAME.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+          <a href="https://github.com/TheSentro" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.2 3.34 1.56.1-.73.4-1.23.7-1.51-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
           </a>
           <a href="https://www.linkedin.com/in/anar-tosayev-99075a370/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
@@ -64,5 +145,63 @@
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        const status = document.querySelector("#judge-status");
+        const rows = [...document.querySelectorAll("[data-test-case]")];
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (!status || rows.length === 0 || reducedMotion.matches) return;
+
+        let currentTest = 0;
+        let timer = 0;
+
+        const completeImmediately = () => {
+          window.clearTimeout(timer);
+          rows.forEach((row) => {
+            row.classList.remove("is-pending");
+            row.classList.add("is-passed");
+            row.querySelector(".test-mark").textContent = "✓";
+          });
+          status.textContent = "Accepted";
+          status.classList.add("is-accepted");
+          status.classList.remove("is-stamping");
+        };
+
+        reducedMotion.addEventListener?.("change", (event) => {
+          if (event.matches) completeImmediately();
+        });
+
+        rows.forEach((row) => {
+          row.classList.remove("is-passed");
+          row.classList.add("is-pending");
+          row.querySelector(".test-mark").textContent = "";
+        });
+        status.classList.remove("is-accepted", "is-stamping");
+
+        const runNextTest = () => {
+          if (currentTest === rows.length) {
+            status.textContent = "Accepted";
+            status.classList.add("is-accepted", "is-stamping");
+            return;
+          }
+
+          status.textContent = `Running on test ${currentTest + 1} of ${rows.length}`;
+          timer = window.setTimeout(() => {
+            const row = rows[currentTest];
+            const mark = row.querySelector(".test-mark");
+            row.classList.remove("is-pending");
+            row.classList.add("is-passed");
+            mark.textContent = "✓";
+            mark.classList.remove("is-flipping");
+            void mark.offsetWidth;
+            mark.classList.add("is-flipping");
+            currentTest += 1;
+            runNextTest();
+          }, 450);
+        };
+
+        runNextTest();
+      })();
+    </script>
   </body>
 </html>

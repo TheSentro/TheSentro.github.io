@@ -156,7 +156,6 @@ h1 span { color: var(--accent); }
 .skill-grid > div:not(:nth-child(3n)) { margin-right: 16px; }
 .skill-grid h3 { margin-bottom: 3px; font-size: 17px; font-weight: 500; letter-spacing: -.03em; }
 .skill-grid p { margin: 0; color: var(--muted); font-size: 12px; }
-
 .projects-heading { max-width: 900px; margin-bottom: 58px; }
 .project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 42px 28px; }
 .project-card { min-width: 0; overflow: hidden; border-top: 1px solid var(--line); background: transparent; }
@@ -268,4 +267,103 @@ h1 span { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.about-page {
+  --judge-bg: #111311;
+  --judge-surface: #181b18;
+  --judge-border: #2a2f2a;
+  --judge-text: #e9ece4;
+  --judge-muted: #9ca598;
+  --judge-pass: #62d184;
+  --judge-bronze: #bd805d;
+  --judge-gold: #d3b35f;
+  --judge-qualified: #77a68a;
+  --judge-blue: #83aee0;
+  min-height: 100vh;
+  background: var(--judge-bg);
+  color: var(--judge-text);
+}
+
+.about-page::after { display: none; }
+.about-page :focus-visible { outline: 2px solid var(--judge-text); outline-offset: 3px; }
+.about-page .about-main { width: min(920px, calc(100% - 48px)); padding-block: 72px 100px; }
+.about-page .judge-hero { display: grid; gap: 28px; }
+.about-page .judge-intro { max-width: 800px; }
+.about-page .judge-label { margin-bottom: 13px; color: var(--judge-muted); font-size: 13px; }
+.about-page .judge-intro h1 { max-width: 800px; margin-bottom: 21px; font-family: "Bricolage Grotesque", var(--font-display), sans-serif; font-size: clamp(42px, 7vw, 72px); font-weight: 600; line-height: .98; letter-spacing: -.055em; }
+.about-page .problem-statement { max-width: 760px; margin-bottom: 20px; color: var(--judge-muted); font-size: 16px; line-height: 1.75; }
+.about-page .problem-constraints { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.about-page .problem-constraints p { margin: 0; color: var(--judge-muted); font: 400 12px/1.6 "JetBrains Mono", var(--font-mono), monospace; }
+.about-page .problem-constraints p::first-letter { color: var(--judge-text); }
+.about-page .verdict-card { padding: 22px 24px; border: 1px solid var(--judge-border); border-radius: 10px; background: var(--judge-surface); }
+.about-page .verdict-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding-bottom: 15px; border-bottom: 1px solid var(--judge-border); }
+.about-page .verdict-heading h2 { margin: 0; font-family: "Bricolage Grotesque", var(--font-display), sans-serif; font-size: 20px; font-weight: 500; letter-spacing: -.025em; }
+.about-page .judge-status { margin: 0; color: var(--judge-muted); font: 400 12px/1.5 "JetBrains Mono", var(--font-mono), monospace; }
+.about-page .judge-status.is-accepted { color: var(--judge-pass); }
+.about-page .judge-status.is-stamping { animation: accepted-stamp .36s cubic-bezier(.2,.8,.2,1) both; }
+.about-page .test-cases { padding: 0; margin: 0; list-style: none; }
+.about-page .test-case { display: grid; grid-template-columns: 38px minmax(0, 1fr) 28px; align-items: center; gap: 10px; min-height: 58px; padding: 9px 0; border-bottom: 1px solid var(--judge-border); }
+.about-page .test-case:last-child { border-bottom: 0; }
+.about-page .test-number { color: var(--judge-muted); font: 400 11px "JetBrains Mono", var(--font-mono), monospace; }
+.about-page .test-description h3 { margin: 0 0 1px; font-family: "Bricolage Grotesque", var(--font-display), sans-serif; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.about-page .test-description p { margin: 0; color: var(--judge-muted); font-size: 12px; line-height: 1.45; }
+.about-page .test-mark { justify-self: end; color: var(--judge-muted); font-size: 18px; line-height: 1; }
+.about-page .test-case.is-passed .test-mark { color: var(--judge-pass); }
+.about-page .test-mark.is-flipping { animation: pass-mark .2s ease-out both; }
+.about-page .about-section { margin-top: 60px; }
+.about-page .section-heading { margin-bottom: 20px; }
+.about-page .section-index { margin-bottom: 8px; color: var(--judge-muted); font-size: 12px; letter-spacing: .01em; }
+.about-page .section-heading h2, .about-page .contact-card h2 { margin: 0; font-family: "Bricolage Grotesque", var(--font-display), sans-serif; font-size: clamp(27px, 4vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
+.about-page .table-scroll { overflow-x: auto; border: 1px solid var(--judge-border); border-radius: 10px; scrollbar-color: var(--judge-muted) var(--judge-surface); }
+.about-page .submissions-table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left; }
+.about-page .submissions-table th { padding: 13px 16px; border-bottom: 1px solid var(--judge-border); color: var(--judge-muted); font-size: 12px; font-weight: 500; }
+.about-page .submissions-table td { padding: 14px 16px; border-bottom: 1px solid var(--judge-border); color: var(--judge-text); font-size: 13px; line-height: 1.5; vertical-align: middle; }
+.about-page .submissions-table tbody tr:last-child td { border-bottom: 0; }
+.about-page .contest-detail { margin: 4px 0 0; color: var(--judge-muted); font-size: 11px; line-height: 1.5; }
+.about-page .contest-result { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.about-page .result-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: currentColor; }
+.about-page .result-dot--bronze { color: var(--judge-bronze); }
+.about-page .result-dot--gold { color: var(--judge-gold); }
+.about-page .result-dot--qualified { color: var(--judge-qualified); }
+.about-page .result-dot--participant, .about-page .result-dot--expert { color: var(--judge-blue); }
+.about-page .contest-link { color: inherit; text-decoration-color: var(--judge-muted); text-underline-offset: 3px; }
+.about-page .contest-link:hover { text-decoration-color: var(--judge-text); }
+.about-page .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 22px 24px; border: 1px solid var(--judge-border); border-radius: 10px; background: var(--judge-surface); }
+.about-page .contact-card .section-index { margin-bottom: 8px; }
+.about-page .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.about-page .contact-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 13px; border: 1px solid var(--judge-border); border-radius: 8px; color: var(--judge-text); font-size: 12px; font-weight: 500; text-decoration: none; }
+.about-page .contact-button:hover { border-color: var(--judge-muted); }
+.about-page .contact-button-primary { border-color: var(--judge-text); background: var(--judge-text); color: var(--judge-bg); }
+.about-page .contact-button-primary:hover { border-color: var(--judge-muted); background: var(--judge-muted); }
+
+@keyframes pass-mark {
+  from { opacity: 0; transform: rotateX(-85deg); }
+  to { opacity: 1; transform: rotateX(0); }
+}
+
+@keyframes accepted-stamp {
+  0% { opacity: 0; transform: scale(.82) rotate(-3deg); }
+  72% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (max-width: 720px) {
+  .about-page .about-main { width: min(920px, calc(100% - 40px)); padding-block: 54px 74px; }
+  .about-page .verdict-card { padding: 18px 16px; }
+  .about-page .about-section { margin-top: 46px; }
+  .about-page .contact-card { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 420px) {
+  .about-page .about-main { width: calc(100% - 36px); }
+  .about-page .judge-intro h1 { font-size: clamp(38px, 11vw, 46px); }
+  .about-page .test-case { grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 8px; }
+  .about-page .contact-actions { width: 100%; }
+  .about-page .contact-button { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .judge-status.is-stamping,
+  .about-page .test-mark.is-flipping { animation: none !important; }
 }
