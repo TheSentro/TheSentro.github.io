@@ -48,6 +48,7 @@ if (journey) {
   const interactionName = journey.querySelector("[data-journey-interaction-name]");
   const interactionButton = journey.querySelector("[data-journey-interact]");
   const infoCard = journey.querySelector("[data-journey-card]");
+  const infoCardContent = journey.querySelector(".journey-card-content");
   const infoCardTitle = journey.querySelector("[data-journey-card-title]");
   const infoCardDetail = journey.querySelector("[data-journey-card-detail]");
   const fritlPhoto = journey.querySelector("[data-journey-fritl-photo]");
@@ -167,7 +168,8 @@ if (journey) {
   infoCard?.addEventListener("keydown", (event) => {
     if (event.key === "Tab") {
       event.preventDefault();
-      infoCardClose?.focus({ preventScroll: true });
+      const nextTarget = event.target === infoCardContent ? infoCardClose : infoCardContent;
+      nextTarget?.focus({ preventScroll: true });
       return;
     }
     if (event.key === "Escape" || event.key.toLowerCase() === "e") {
