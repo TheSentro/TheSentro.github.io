@@ -50,6 +50,7 @@ if (journey) {
   const infoCard = journey.querySelector("[data-journey-card]");
   const infoCardTitle = journey.querySelector("[data-journey-card-title]");
   const infoCardDetail = journey.querySelector("[data-journey-card-detail]");
+  const fritlPhoto = journey.querySelector("[data-journey-fritl-photo]");
   const infoCardClose = journey.querySelector("[data-journey-card-close]");
   const floor = 300;
   const viewWidth = 960;
@@ -149,6 +150,7 @@ if (journey) {
     const stage = stages[nearbyFlagIndex];
     if (infoCardTitle) infoCardTitle.textContent = stage.title;
     if (infoCardDetail) infoCardDetail.textContent = stage.detail;
+    if (fritlPhoto) fritlPhoto.hidden = nearbyFlagIndex !== 0;
     cardOpen = true;
     if (infoCard) infoCard.hidden = false;
     input.left = false;
