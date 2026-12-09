@@ -2,7 +2,7 @@
 
 [Visit the live site](https://thesentro.github.io)
 
-This is my responsive personal portfolio. I'm a first-year Computer Science student at ADA University in Baku, Azerbaijan, and this site brings together my education, competitive programming results, technical skills, Team 67 coursework, and interactive journey.
+This is my personal portfolio. I’m a first-year Computer Science student at ADA University in Baku, Azerbaijan. The site shares my journey from Scratch to competitive programming, my studies and music, and the projects I built with Team 67.
 
 I built this portfolio with plain HTML, CSS, and JavaScript, so it has no framework, package dependencies, or build step.
 
@@ -13,16 +13,18 @@ I built this portfolio with plain HTML, CSS, and JavaScript, so it has no framew
 - A concise introduction and profile portrait
 - Links to the About and Projects pages
 - A canvas-based, side-scrolling “My Journey” game
-- Milestones for FRİTL, ADA University, informatics olympiads, ICPC, and music school
+- Milestones from FRİTL and ADA University through the RFO, ICPC, and Gara Garayev Music School
 - Keyboard and touch controls
-- Milestone cards that provide accessible text descriptions of the journey
+- Interactive milestone cards with accessible text descriptions
 - Photo galleries for selected FRİTL, ADA University, and RFO milestones
 
 ### About
 
-- An overview of my interests and learning approach
-- Technical skills including C++, Java, Python, web development, Git and GitHub, and digital logic
-- A submission-history table covering RFO results, ICPC qualification, APIO 2026 participation, and Codeforces
+- My story from Scratch and Python/C++ to FRİTL and ADA University
+- My SAT, IELTS, AP Calculus, and State Examination Center results
+- My RFO medals, ICPC Semi-Finals qualification, APIO 2026 participation, and Codeforces profile
+- A clickable journey timeline that follows my story as you scroll
+- My programming skills, university studies, and guitar and music studies
 - Direct links to my GitHub and LinkedIn profiles
 
 ### Projects
@@ -55,7 +57,9 @@ Each project image and "Watch project video" link opens our YouTube presentation
 ├── css/
 │   └── style.css           # Shared site styles
 ├── js/
-│   └── main.js             # Navigation and journey game
+│   ├── main.js             # Shared navigation and footer year
+│   ├── journey.js          # Home page canvas game
+│   └── about.js            # About page journey navigation
 └── assets/
     └── images/             # Portrait, campus, player, project, and favicon assets
 ```
@@ -97,5 +101,7 @@ The pages and assets use relative paths, so the site can run from a repository s
 
 - Update page content in `index.html`, `about.html`, and `projects.html`.
 - Change shared styles in `css/style.css`.
-- Update navigation, footer year, and journey behavior in `js/main.js`.
+- Update shared navigation and the footer year in `js/main.js`.
+- Update the home canvas game in `js/journey.js`.
+- Update the About page journey timeline in `js/about.js`.
 - Replace or add images in `assets/images/`.
