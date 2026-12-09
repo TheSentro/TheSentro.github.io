@@ -1,5 +1,7 @@
 # Anar Tosayev — Personal Portfolio
 
+[Visit the live site](https://thesentro.github.io)
+
 This is my responsive personal portfolio. I'm a first-year Computer Science student at ADA University in Baku, Azerbaijan, and this site brings together my education, competitive programming results, technical skills, Team 67 coursework, and interactive journey.
 
 I built this portfolio with plain HTML, CSS, and JavaScript, so it has no framework, package dependencies, or build step.
@@ -97,4 +99,3 @@ The pages and assets use relative paths, so the site can run from a repository s
 - Change shared styles in `css/style.css`.
 - Update navigation, footer year, and journey behavior in `js/main.js`.
 - Replace or add images in `assets/images/`.
-- Replace the placeholder repository link in the page footers with the site's actual GitHub repository URL.
