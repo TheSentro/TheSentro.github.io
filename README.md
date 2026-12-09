@@ -1,8 +1,8 @@
 # Anar Tosayev — Personal Portfolio
 
-A responsive personal portfolio for Anar Tosayev, a first-year Computer Science student at ADA University in Baku, Azerbaijan. The site presents Anar's education and technical skills, Team 67 coursework, and an interactive visual story of his journey.
+This is my responsive personal portfolio. I'm a first-year Computer Science student at ADA University in Baku, Azerbaijan, and this site brings together my education, competitive programming results, technical skills, Team 67 coursework, and interactive journey.
 
-The project is built with plain HTML, CSS, and JavaScript, so it has no framework, package dependencies, or build step.
+I built this portfolio with plain HTML, CSS, and JavaScript, so it has no framework, package dependencies, or build step.
 
 ## What is included
 
@@ -14,21 +14,25 @@ The project is built with plain HTML, CSS, and JavaScript, so it has no framewor
 - Milestones for FRİTL, ADA University, informatics olympiads, ICPC, and music school
 - Keyboard and touch controls
 - Milestone cards that provide accessible text descriptions of the journey
+- Photo galleries for selected FRİTL, ADA University, and RFO milestones
 
 ### About
 
-- An overview of Anar's interests and learning approach
+- An overview of my interests and learning approach
 - Technical skills including C++, Java, Python, web development, Git and GitHub, and digital logic
+- A submission-history table covering RFO results, ICPC qualification, APIO 2026 participation, and Codeforces
+- Direct links to my GitHub and LinkedIn profiles
 
 ### Projects
 
-A showcase of work completed as part of Team 67 in the Principles of Information Systems course:
+These are the projects I completed for the Principles of Information Systems course with Team 67:
 
-- **AND, OR, NOT, and XOR Logic Gates** — construction and demonstration of fundamental digital logic gates
-- **Hour of Code** — a teaching event introducing local school students to programming logic
-- **LEGO MINDSTORMS EV3 Robotics** — robot programming for simple and complex path following
+- **AND, OR, NOT, and XOR Logic Gates** — I created the NOT gate, Nijat Shaliyev built the AND gate, Mirrahim Mirvalishli created the OR gate, and Jabrayil Namazli built the XOR gate. We used Tinkercad to design and test our circuits.
+- **Hour of AI** — We held an interactive lesson at a rural school in Mashtaga, Azerbaijan, and gave the students stickers and certificates.
+- **LEGO MINDSTORMS EV3 Robotics** — We programmed a robot to follow simple and complex paths while resolving technical issues during testing.
 
-Team members: Nijat Shaliyev, Mirrahim Mirvalishli, Jabrayil Namazli, and Anar Tosayev.
+My teammates are Nijat Shaliyev, Mirrahim Mirvalishli, and Jabrayil Namazli.
+Each project image and "Watch project video" link opens our YouTube presentation.
 
 ## Technologies
 
@@ -37,6 +41,7 @@ Team members: Nijat Shaliyev, Mirrahim Mirvalishli, Jabrayil Namazli, and Anar T
 - Vanilla JavaScript
 - HTML Canvas for the pixel-art journey
 - Local SVG and PNG/JPG image assets
+- Google Fonts for the About page typography
 
 ## Project structure
 
@@ -92,4 +97,4 @@ The pages and assets use relative paths, so the site can run from a repository s
 - Change shared styles in `css/style.css`.
 - Update navigation, footer year, and journey behavior in `js/main.js`.
 - Replace or add images in `assets/images/`.
-- Replace placeholder repository links in the page footers with the site's actual GitHub repository URL.
+- Replace the placeholder repository link in the page footers with the site's actual GitHub repository URL.

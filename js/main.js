@@ -193,7 +193,7 @@ if (journey) {
     cameraX = 0;
     finished = false;
     setStage(0, false);
-    if (announcement) announcement.textContent = "Journey restarted. Move right to explore the milestones.";
+    if (announcement) announcement.textContent = "My journey restarted. Explore the milestones.";
   };
 
   const drawBackground = () => {
@@ -244,17 +244,17 @@ if (journey) {
 
   adaCampusImage.addEventListener("load", () => requestFrame());
   adaCampusImage.addEventListener("error", () => {
-    if (announcement) announcement.textContent = "The ADA pixel-art image could not be loaded.";
+    if (announcement) announcement.textContent = "My ADA pixel-art image could not be loaded.";
   });
 
   fritlCampusImage.addEventListener("load", () => requestFrame());
   fritlCampusImage.addEventListener("error", () => {
-    if (announcement) announcement.textContent = "The FRİTL pixel-art image could not be loaded.";
+    if (announcement) announcement.textContent = "My FRİTL pixel-art image could not be loaded.";
   });
 
   playerImage.addEventListener("load", () => requestFrame());
   playerImage.addEventListener("error", () => {
-    if (announcement) announcement.textContent = "The player pixel-art image could not be loaded.";
+    if (announcement) announcement.textContent = "My player pixel-art image could not be loaded.";
   });
 
   const drawLandmark = (stage, index) => {
@@ -419,7 +419,7 @@ if (journey) {
 
     if (!finished && player.x >= worldWidth - 120) {
       finished = true;
-      if (announcement) announcement.textContent = "Journey complete! Thanks for playing and learning a little about me.";
+      if (announcement) announcement.textContent = "Journey complete! Thanks for playing and learning more about me.";
     }
 
     const targetCameraX = Math.max(0, Math.min(worldWidth - viewWidth, player.x - viewWidth * 0.38));
