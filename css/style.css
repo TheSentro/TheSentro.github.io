@@ -110,21 +110,17 @@ h1 span { color: var(--accent); }
 .journey-interaction-hint[hidden], .journey-info-card[hidden] { display: none; }
 .journey-interaction-hint kbd { padding: 2px 6px; border: 1px solid var(--accent); color: var(--accent); font: inherit; }
 .journey-interaction-hint strong { color: var(--accent); }
-.journey-info-card { position: fixed; z-index: 100; top: 50%; left: 50%; display: flex; flex-direction: column; width: min(390px, calc(100vw - 28px)); max-height: calc(100vh - 40px); overflow: hidden; padding: 18px; transform: translate(-50%, -50%); border: 2px solid var(--accent); background: #172018; color: var(--text); text-align: left; }
+.journey-info-card { position: absolute; z-index: 3; top: 50%; left: 50%; display: flex; flex-direction: column; width: min(390px, calc(100% - 28px)); max-height: calc(100% - 36px); overflow: hidden; padding: 18px; transform: translate(-50%, -50%); border: 2px solid var(--accent); background: #172018; color: var(--text); text-align: left; }
 .journey-card-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .journey-info-card .section-kicker { margin-bottom: 8px; color: var(--accent); }
 .journey-info-card h3 { margin-bottom: 9px; font-size: clamp(18px, 3vw, 23px); line-height: 1.2; }
 .journey-card-content > p:not(.section-kicker) { margin: 0; color: #d3d9cd; font-size: 12px; line-height: 1.45; }
 .journey-card-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .journey-card-gallery[hidden] { display: none; }
-.journey-card-gallery[data-journey-ada-photo]:not([hidden]), .journey-card-gallery[data-journey-rfo-photo]:not([hidden]), .journey-card-gallery[data-journey-hour-photo]:not([hidden]) { margin-bottom: 10px; }
-.journey-card-gallery[data-journey-hour-photo] .journey-card-photo img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.journey-card-gallery[data-journey-ada-photo]:not([hidden]), .journey-card-gallery[data-journey-rfo-photo]:not([hidden]) { margin-bottom: 10px; }
 .journey-card-photo { min-width: 0; overflow: hidden; padding: 0; margin: 0; border: 1px solid var(--line); background: var(--surface); }
 .journey-card-photo img { width: 100%; height: 120px; object-fit: contain; background: #111311; }
-.journey-card-actions { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
-.journey-card-project-link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--accent); background: #253628; color: var(--text); font: 11px var(--font-mono); text-decoration: none; }
-.journey-card-project-link:hover, .journey-card-project-link:focus-visible { border-color: var(--accent); color: var(--accent); }
-.journey-info-card .journey-card-close { flex: 0 0 auto; align-self: flex-start; padding: 7px 10px; border: 1px solid #82995a; background: #253628; color: var(--text); font: 11px var(--font-mono); cursor: pointer; }
+.journey-info-card .journey-card-close { flex: 0 0 auto; align-self: flex-start; margin-top: 12px; padding: 7px 10px; border: 1px solid #82995a; background: #253628; color: var(--text); font: 11px var(--font-mono); cursor: pointer; }
 .journey-info-card .journey-card-close:hover { border-color: var(--accent); color: var(--accent); }
 .journey-info-card .journey-card-close kbd { padding: 1px 4px; border: 1px solid rgba(255,255,255,.25); font: inherit; }
 .journey-controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 16px; border-top: 1px solid var(--line); }
@@ -263,7 +259,7 @@ h1 span { color: var(--accent); }
   .social-links { grid-column: 2; grid-row: 1 / span 2; }
   .journey-toolbar { align-items: flex-start; }
   .journey-controls { padding: 12px; }
-  .journey-card-actions { align-items: flex-start; flex-direction: column; }
+  .journey-info-card { position: fixed; z-index: 100; width: min(390px, calc(100vw - 28px)); max-height: calc(100vh - 40px); padding: 18px; border: 2px solid var(--accent); }
   .journey-story { grid-template-columns: 1fr; }
   .journey-current { padding: 16px 13px; border-right: 0; border-bottom: 1px solid var(--line); }
   .journey-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 9px; }

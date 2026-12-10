@@ -17,11 +17,9 @@ if (journey) {
   const infoCardContent = journey.querySelector(".journey-card-content");
   const infoCardTitle = journey.querySelector("[data-journey-card-title]");
   const infoCardDetail = journey.querySelector("[data-journey-card-detail]");
-  const hourProjectsLink = journey.querySelector("[data-journey-hour-projects]");
   const fritlPhoto = journey.querySelector("[data-journey-fritl-photo]");
   const adaPhoto = journey.querySelector("[data-journey-ada-photo]");
   const rfoPhoto = journey.querySelector("[data-journey-rfo-photo]");
-  const hourPhoto = journey.querySelector("[data-journey-hour-photo]");
   const infoCardClose = journey.querySelector("[data-journey-card-close]");
   const floor = 300;
   const viewWidth = 960;
@@ -36,7 +34,7 @@ if (journey) {
     name: button.querySelector("strong")?.textContent?.trim() ?? `Milestone ${index + 1}`,
     title: transcriptItems[index]?.querySelector("strong")?.textContent?.trim() ?? "Journey milestone",
     detail: transcriptItems[index]?.querySelector("p")?.textContent?.trim() ?? "",
-    short: ["FRİTL", "ADA", "RFO", "ICPC", "HOUR OF AI"][index],
+    short: ["FRİTL", "ADA", "RFO", "ICPC", "MUSIC"][index],
     x: stagePositions[index],
   }));
   const palettes = [
@@ -56,8 +54,6 @@ if (journey) {
   const fritlCampusHeight = 191;
   const playerImage = new Image();
   playerImage.src = "assets/images/player-pixel.png";
-  const hourOfAiLogo = new Image();
-  hourOfAiLogo.src = "assets/images/hour-of-ai-logo-pixel.png";
   const flagPositions = [
     gaps[0][0] / 2,
     adaPlatformCenter,
@@ -126,8 +122,6 @@ if (journey) {
     if (fritlPhoto) fritlPhoto.hidden = nearbyFlagIndex !== 0;
     if (adaPhoto) adaPhoto.hidden = nearbyFlagIndex !== 1;
     if (rfoPhoto) rfoPhoto.hidden = nearbyFlagIndex !== 2;
-    if (hourPhoto) hourPhoto.hidden = nearbyFlagIndex !== 4;
-    if (hourProjectsLink) hourProjectsLink.hidden = nearbyFlagIndex !== 4;
     cardOpen = true;
     if (infoCard) infoCard.hidden = false;
     input.left = false;
@@ -140,15 +134,7 @@ if (journey) {
   infoCard?.addEventListener("keydown", (event) => {
     if (event.key === "Tab") {
       event.preventDefault();
-      const focusTargets = [
-        infoCardContent,
-        ...(hourProjectsLink && !hourProjectsLink.hidden ? [hourProjectsLink] : []),
-        infoCardClose,
-      ];
-      const currentIndex = focusTargets.indexOf(event.target);
-      const nextIndex =
-        (currentIndex + (event.shiftKey ? -1 : 1) + focusTargets.length) % focusTargets.length;
-      const nextTarget = focusTargets[nextIndex];
+      const nextTarget = event.target === infoCardContent ? infoCardClose : infoCardContent;
       nextTarget?.focus({ preventScroll: true });
       return;
     }
@@ -237,15 +223,9 @@ if (journey) {
     if (announcement) announcement.textContent = "My player pixel-art image could not be loaded.";
   });
 
-  hourOfAiLogo.addEventListener("load", () => requestFrame());
-  hourOfAiLogo.addEventListener("error", () => {
-    if (announcement) announcement.textContent = "The Hour of AI logo could not be loaded.";
-  });
-
   const drawLandmark = (stage, index) => {
     const x = Math.round(stage.x - cameraX);
     const margin = index === 0 ? fritlCampusWidth / 2 : index === 1 ? 400 : 180;
-    const markerX = flagPositions[index] - cameraX;
     if (x < -margin || x > viewWidth + margin) return;
 
     if (index === 0) {
@@ -281,13 +261,6 @@ if (journey) {
       context.lineTo(x - 44, floor - 8);
       context.closePath();
       context.fill();
-    } else if (index === 4) {
-      if (hourOfAiLogo.complete && hourOfAiLogo.naturalWidth) {
-        context.save();
-        context.imageSmoothingEnabled = false;
-        context.drawImage(hourOfAiLogo, Math.round(markerX + 80), floor - 72, 72, 72);
-        context.restore();
-      }
     } else {
       context.save();
       context.translate(x, floor - 32);
@@ -306,7 +279,7 @@ if (journey) {
       context.fill();
       context.restore();
     }
-    if (index !== 1 && index !== 4) {
+    if (index !== 1) {
       context.fillStyle = index === 0 ? "#e9eddd" : "#142018";
       context.font = "bold 12px monospace";
       context.textAlign = "center";
@@ -314,6 +287,7 @@ if (journey) {
       context.fillText(stage.short, x, labelY);
     }
 
+    const markerX = flagPositions[index] - cameraX;
     context.fillStyle = "#293a31";
     context.fillRect(markerX, floor - 60, 3, 60);
     context.fillStyle = index <= currentStage ? "#c4f06a" : "#87917f";
@@ -323,7 +297,7 @@ if (journey) {
     context.lineTo(markerX + 3, floor - 35);
     context.closePath();
     context.fill();
-    if (index > 1 && index !== 4) {
+    if (index > 1) {
       context.fillStyle = "#e9eddd";
       context.font = "10px monospace";
       context.textAlign = "center";
